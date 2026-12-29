@@ -23,7 +23,7 @@ Complete o Passo 0 com caminhos exatos.
 - [DECISIONS.md](../templates/core/DECISIONS.md).
 - `HANDOFF.md` de [handoff LITE](../templates/lite/HANDOFF_LITE.md), com provas, branch e PR.
 
-Execute a entrega no mesmo chat pelo ciclo.
+Confira os três arquivos e a ponte em disco. Execute a entrega no mesmo chat pelo ciclo.
 
 **FULL** — siga as [fases](fases-full.md). Em ONBOARDING, sem código do produto:
 

@@ -56,9 +56,9 @@ Pergunte só GP-02, 04, 12 e 13. Grave no índice LITE ou em `.memory/PROJECT_GU
 - Só texto, página simples, protótipo ou ajuste visual → prova direta, sem criar automação por isso. Mantenha as verificações existentes. Em protótipo com regra ou cálculo real, cubra essa lógica.
 - Projeto existente → reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco e cubra-o na entrega, sem exigir cobertura total para avançar.
 - Escolha a ferramenta. No resumo LITE ou no PRD, diga apenas o efeito, por exemplo “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
-- GitHub → faça o comando rodar em cada PR no GitHub Actions (`pull_request`, inclusive a cada atualização). Use um fluxo de testes sem segredos, com permissões mínimas. Aproveite o fluxo existente. Não duplique nem deixe filtros pularem a suíte. Sem GitHub → rode antes de cada merge. [Condições para integrar, seção 5](revisao-e-integracao.md).
+- GitHub → configure GitHub Actions em `.github/workflows/` para rodar o comando em cada PR (`pull_request`, inclusive a cada atualização). Use um fluxo de testes sem segredos, com permissões mínimas. Aproveite o fluxo existente. Não duplique nem deixe filtros pularem a suíte. Sem GitHub → rode antes de cada merge. [Condições para integrar, seção 5](revisao-e-integracao.md).
 - Repositórios privados têm limite de minutos gratuitos. Antes de ativar ou disparar algo que possa cobrar, avise e espere sim específico. Enquanto isso, prossiga só com trabalho local sem custo.
-- Automação detecta regressões. Outro agente ainda testa o uso real. Nunca apague, pule ou afrouxe teste para passar. Proibidos testes de fachada e simulações viciadas.
+- Automação detecta regressões. Outro agente ainda testa o uso real. Nunca apague, pule ou afrouxe teste para passar, mesmo sob D-10. Proibidos testes de fachada e simulações viciadas.
 
 ### Antes de implementar, escolha por comportamento
 

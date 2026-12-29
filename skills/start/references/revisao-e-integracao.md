@@ -36,7 +36,7 @@ Confira todos os commits, inclusive memória, e os efeitos combinados. Rode 1 e 
 ## 3. Ciclo da entrega
 
 1. Antes de editar até a memória, crie a branch da entrega da principal atualizada (GP-07, seção 2). Sem commits, inicie a principal com commit vazio. Se faltar no remoto, peça autorização para enviá-la.
-2. A configura a automação aplicável e executa [GF-04](guardrails-e-decisoes.md) e GF-11. No GitHub, envie a branch após cada commit (seção 2, GP-06). Sem acesso a envio ou PR, pare e explique.
+2. A confere a automação aplicável no diff ou nos arquivos existentes e executa [GF-04](guardrails-e-decisoes.md) e GF-11. No GitHub, envie a branch após cada commit (seção 2, GP-06, GF-07). Sem acesso a envio ou PR, pare e explique.
 3. Abra o PR pronto para teste independente, no FULL após os [fechamentos](fases-full.md). Explique mudança, como testar, riscos e volta. Registre branch, base e PR no handoff.
 4. Antes de chamar B ou D, atualize a principal. Se faltar na branch, A, C ou coordenador traz com `git merge --no-ff --no-commit <principal>` (seção 2). Se `git rev-parse -q --verify MERGE_HEAD` responder, continue o merge pendente. Resolva conflitos, prove e siga GF-11 e o item 2.
 5. Só peça teste se `gh pr view <n> --json headRefOid` (localmente, topo da branch) corresponder ao commit a testar e `git merge-base --is-ancestor <principal> <commit>` sair com 0.
@@ -73,7 +73,9 @@ Uma pendência por achado em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.m
 
 ## 5. Merge (GF-13)
 
-Registre PR e commit aprovado no handoff da branch antes de integrar. Exija APROVADO vigente e volta do PR e do [resumo de entrega](../templates/full/DELIVERY.md) executável agora. Sem volta, pare e explique.
+Registre PR e commit aprovado no handoff da branch antes de integrar. Exija APROVADO vigente. O procedimento de volta descrito no PR e no [resumo de entrega](../templates/full/DELIVERY.md) precisa funcionar agora. Sem volta, pare e explique.
+
+Se a suíte já falhou, não peça autorização. Resolva antes e aplique as conferências abaixo.
 
 ### Autorização GP-13
 
@@ -91,7 +93,7 @@ Registre PR e commit aprovado no handoff da branch antes de integrar. Exija APRO
 3. Atualize e compare `git rev-parse <principal>` com a principal do parecer. Avançou → traga-a pela seção 3 e teste de novo. Sem conflito, próximo k da mesma rodada. Com conflito, correção na próxima rodada. Novo APROVADO volta à autorização.
 4. **Exija todas as verificações obrigatórias e a [suíte prevista em GF-04](guardrails-e-decisoes.md) verdes no topo atual**, mesmo após commit só de memória.
    - GitHub → confira execução do PR para esse topo, inclusive teste opcional. Sem GitHub → rode o comando completo nesse commit antes de cada merge, mesmo se já rodou.
-   - Vermelho bloqueia até corrigir e passar. Pendente → aguarde. Ausente, pulado, cancelado, desatualizado ou sem prova → resolva e rode. Nunca junte nesses estados. Automação e parecer são ambos necessários quando a suíte se aplica.
+   - Vermelho bloqueia até corrigir e passar. Defeito confirmado → novo par pelo ciclo da seção 3. Falha de ambiente → INCOMPLETO. Pendente → aguarde. Ausente, pulado, cancelado, desatualizado ou sem prova → resolva e rode. Nunca junte nesses estados. Automação e parecer são ambos necessários quando a suíte se aplica.
 5. Reconfira a principal imediatamente antes do comando. Mudou → item 3.
 
 ### Integre e confirme

@@ -38,14 +38,18 @@ Recomende o menor trilho que cubra o risco.
 ## Passo 2 — Todo pedido novo
 
 1. [Entreviste](references/entrevista.md) só sobre o que falta, sempre com sugestão. LITE claro vai direto ao resumo.
-2. Sem perguntas abertas, leia [GF-04](references/guardrails-e-decisoes.md). Se GF-04 indicar automação, inclua nesta entrega a suíte no GitHub Actions por PR ou o comando único antes do merge local. Explique o efeito em uma frase.
-3. FULL começa pelo **[PRD inteiro](templates/full/PRD.md)** em português simples, seção por seção. Depois mostre o resumo sem VOU FAZER. LITE mostra só o resumo completo. Preserve a ordem e omita apenas combinados já gravados e trechos de GitHub quando local.
+2. Sem perguntas abertas, leia [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, preveja testes automáticos. Explique o efeito em uma frase.
+3. Escolha o formato abaixo. Preserve a ordem. Omita combinados já gravados e trechos de GitHub quando local.
+
+**FULL** → abra o [molde do PRD](templates/full/PRD.md). A mensagem começa pelo PRD inteiro em português simples, seção por seção. Resumo sozinho não vale. Abaixo do PRD inclua o bloco a seguir sem VOU FAZER.
+
+**LITE** → mostre só o bloco completo.
 
 ```text
 ENCONTREI: [resumo factual de 1–2 linhas + estado do Git e se há GitHub]
 ENVIO: [o que vai, para onde, se é público e se dispara algo fora daqui | nada sai do computador]
 CAMINHO: [LITE | FULL] ([motivo em 1 frase])
-VOU FAZER: [resultado, como vou testar e o que fica de fora, em linguagem comum]
+[Só LITE] VOU FAZER: [resultado, como vou testar e o que fica de fora, em linguagem comum]
 COMO FUNCIONA: trabalho numa cópia separada da versão principal. Outro agente testa de verdade e escreve o parecer. Se reprovar, um agente novo corrige e outro testa de novo. [com GitHub: Tudo fica num PR, a página do GitHub onde a mudança espera. Você não precisa abrir nem aprovar nada lá.]
 COMBINADOS ("sim" aceita as sugestões):
 1. Quantas rodadas de teste cabem? Sugiro 3. Pode ser qualquer número inteiro a partir de 1.
@@ -55,11 +59,20 @@ COMBINADOS ("sim" aceita as sugestões):
 Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGENTS.md` e `CLAUDE.md`), mudo só o combinado e salvo cada etapa. [com GitHub: Envio a cópia para lá, abro o PR e comento e corrijo nele.] Está certo? Posso começar?
 ```
 
-**Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. Se a proposta mudar, reapresente e aguarde novo ok. Até lá, nada de branch, arquivo, SDD, plano ou código.
+**Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. “Sim, mas eu abro as outras conversas” após o resumo aprova e define GP-02 nao. Escolher entre os quatro combinados não exige novo ok. Se mudar o que será feito, reapresente e aguarde. Até lá, nada de branch, arquivo, SDD, plano ou código.
 
-- Após o ok, grave 1–4 em GP-04, GP-02, GP-13 e GP-12, respectivamente. Consulte [parâmetros e decisões](references/guardrails-e-decisoes.md). Não repita escolhas gravadas.
+- Após o ok, registre na branch as respostas 1–4 em GP-04, GP-02, GP-13 e GP-12, respectivamente. Consulte [parâmetros e decisões](references/guardrails-e-decisoes.md).
 - Ao preparar o resumo para repositório público, ofereça a proteção opcional (seção 8 do ciclo). Avise efeitos comuns, como prévias. Custo possível ou publicação para clientes exigem sim específico antes do efeito.
-- **Com o ok**, leia o [modo](references/modos-entrada.md) e o [ciclo](references/revisao-e-integracao.md). Antes de tocar no produto, confira na branch da entrega a memória preenchida e a ponte GF-12. No LITE verifique índice, decisões, handoff, AGENTS.md e CLAUDE.md. Crie o que faltar na mesma entrega, mesmo para uma linha.
+
+## Após o ok
+
+1. Abra a branch pelo [ciclo](references/revisao-e-integracao.md). Siga o [modo](references/modos-entrada.md) antes do produto, mesmo para uma linha. Sem Git, inicialize primeiro.
+2. Confira em disco os moldes preenchidos e a ponte GF-12. Não abrevie o bloco nem omita parâmetros. LITE exige índice, decisões, handoff, AGENTS.md e CLAUDE.md.
+3. No FULL siga as [fases](references/fases-full.md). Confira o commit de ONBOARDING, grave o PRD aprovado e faça o commit de PRD-001. Escreva o SDD e peça a conferência. Só avance com SDD aprovado.
+4. Antes do commit de código, prove GF-04. Para cálculo, regra, dados ou código em crescimento, confira em disco:
+   - Testes do projeto e comando único executado com sucesso.
+   - Com GitHub, arquivo em `.github/workflows/` que roda a suíte em `pull_request`. Se faltar, crie na branch. Sem isso a entrega não está pronta para repasse.
+5. Repasse pelo ciclo. Nunca simule um parecer nem registre APROVADO por conta própria.
 
 ## Regras fixas
 
