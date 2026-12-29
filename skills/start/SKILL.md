@@ -23,7 +23,7 @@ Respeite as instruções locais. Fale em português simples. Cuide da técnica e
 |---|---|
 | Testar, revisar ou corrigir PR/branch, conferir SDD | CONTINUAR no papel pedido com a memória da branch |
 | Versão exige recursos desconhecidos | Pare sem rebaixar |
-| 5.1 com regras aprovadas e parâmetros válidos, mesmo sem GP-13 | CONTINUAR sem migração. No próximo pedido novo, inclua a pergunta 3 com sugestão no resumo |
+| 5.1 com regras aprovadas e parâmetros válidos, mesmo sem GP-13 | CONTINUAR sem migração. No resumo pergunte só sobre o merge |
 | 5.2 ou 5.3 com regras aprovadas e parâmetros válidos | CONTINUAR sem migração. Preserve os combinados |
 | 5.0, v4, `.start/` v3, `docs/PROJECT_GUARDRAILS.md` v2 ou memória incompleta | [MIGRAR](references/migrar.md), mostre diferenças e espere autorização |
 | Produto existente sem memória | ADOTAR, diagnostique antes do resumo |
@@ -52,18 +52,27 @@ ENVIO: [o que vai, para onde, se é público e se dispara algo fora daqui | nada
 CAMINHO: [LITE | FULL] ([motivo em 1 frase])
 [Só LITE] VOU FAZER: [resultado, como vou testar e o que fica de fora, em linguagem comum]
 COMO FUNCIONA: trabalho numa cópia separada da versão principal. Outro agente testa de verdade e escreve o parecer. Se reprovar, um agente novo corrige e outro testa de novo. [com GitHub: Tudo fica num PR, a página do GitHub onde a mudança espera. Você não precisa abrir nem aprovar nada lá.]
-[Só perguntas ainda sem resposta. Em 5.1 sem GP-13, mostre apenas a 3. Se já estiver tudo gravado, omita esta seção.]
+[Inclua aqui só o trecho aplicável abaixo.]
+Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGENTS.md` e `CLAUDE.md`), mudo só o combinado e salvo cada etapa. [com GitHub: Envio a cópia para lá, abro o PR e comento e corrijo nele.] Está certo? Posso começar?
+```
+
+### Trecho do resumo conforme a entrada
+
+**CONTINUAR** → não use o questionário de projeto novo. Com GP-13 gravado, passe direto ao pedido de ok. Em 5.1 sem GP-13, insira somente “Depois que outro agente aprovar, quer que eu pergunte antes de juntar à versão principal? Sugiro sim.”
+
+**Somente NOVO e ADOTAR** → insira estas quatro perguntas:
+
+```text
 COMBINADOS ("sim" aceita as sugestões):
 1. Quantas rodadas de teste cabem? Sugiro 3. Pode ser qualquer número inteiro a partir de 1.
 2. Posso abrir os outros agentes sozinho? Sugiro sim (usa mais do seu plano). Se não, te passo frases curtas para colar em conversas novas.
 3. Aprovado no teste, te pergunto antes de juntar à versão principal (merge)? Sugiro sim. Se não, junto sozinho e te conto.
 4. Te mostro só o resultado, sem código? Sugiro sim.
-Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGENTS.md` e `CLAUDE.md`), mudo só o combinado e salvo cada etapa. [com GitHub: Envio a cópia para lá, abro o PR e comento e corrijo nele.] Está certo? Posso começar?
 ```
 
 **Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. “Sim” após o resumo com ajuste de um combinado aprova o trabalho e registra a escolha (exemplo, a pessoa abre as conversas → GP-02 nao). Se mudar o que será feito, reapresente e aguarde. Até lá, nada de branch, arquivo, SDD, plano ou código.
 
-- Após o ok, grave 1–4 na branch em GP-04, GP-02, GP-13 e GP-12, nessa ordem.
+- Grave as novas respostas na branch após o ok. As quatro perguntas correspondem a GP-04, GP-02, GP-13 e GP-12.
 - No resumo, avise efeitos como prévias. Em público ofereça proteção opcional (ciclo, seção 8). Custo possível ou publicação para clientes exige sim específico antes do efeito.
 
 ## Após o ok
