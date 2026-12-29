@@ -54,7 +54,7 @@ Cada teste tem parecer próprio `Rodada n/<GP-04> · teste k`, k começa em 1 po
 Confira `gh pr view <n> --comments` ou handoff. Não duplique parecer publicado. Número ocupado por outro → use o próximo livre. Preserve todo resultado novo.
 
 - No PR basta comentário, inclusive com conta única. Só o coordenador publica o parecer intacto do auxiliar. Sem auxiliares, a conversa de teste publica.
-- Sem GitHub ou sem comentário, o testador grava o [parecer local](contrato-subagente.md). O coordenador transcreve integralmente no handoff da branch em commit só de parecer e estado. Se a suíte estiver vermelha, mantenha o registro local até a prova passar.
+- Sem GitHub ou sem comentário, o testador grava o [parecer local](contrato-subagente.md). O coordenador o registra sem alteração no handoff da branch. Para integrar, siga a seção 5. Se a suíte estiver vermelha, mantenha o registro local até a prova passar.
 
 Para cada achado, indique uso, gravidade e decisão.
 
@@ -73,7 +73,13 @@ Uma pendência por achado em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.m
 
 ## 5. Merge (GF-13)
 
-Exija APROVADO vigente. **Sem registro na branch, não integre.** Antes de trocar de pasta ou branch, grave no handoff o estado, PR ou entrega local, commit aprovado e parecer da seção 4. Atualize o índice. Faça commit desses registros e confira o conteúdo no Git. Parecer só no rascunho ou estado PAUSED não basta. O procedimento de volta descrito no PR e no [resumo de entrega](../templates/full/DELIVERY.md) precisa funcionar agora. Sem volta, pare e explique.
+Exija APROVADO vigente. Sem volta viável como descrita no PR e no [resumo de entrega](../templates/full/DELIVERY.md), pare e explique.
+
+**Antes de integrar, ainda na branch da entrega**
+
+1. Grave no handoff o PR ou entrega local, commit aprovado e parecer da seção 4. Sem comentário no PR, copie o parecer inteiro, sem resumir.
+2. Marque a unidade local DONE no índice e handoff. Para a integração, indique “confirmar no Git”. Não antecipe o resultado do merge.
+3. Faça commit só dos registros. Confira com `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Se a unidade ainda estiver PAUSED ou o parecer faltar ou divergir, corrija antes de juntar.
 
 Se a suíte já falhou, não peça autorização. Resolva antes e aplique as conferências abaixo.
 
