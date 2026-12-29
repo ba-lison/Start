@@ -65,6 +65,8 @@ O trabalho acontece numa *branch*, uma linha separada da versão principal, ent�
 
 **Você não precisa abrir nem aprovar o PR.** Outro agente testa e escreve o parecer ali mesmo. Quem programa chama isso de *self-merge*, e no GitHub é a opção *required approvals: 0*. Sem GitHub, tudo isso acontece no seu computador.
 
+Em projetos com cálculos, regras, dados ou código que vai crescer, o agente também prepara testes automáticos para pegar o que antes funcionava e quebrou. Eles rodam a cada PR no GitHub ou antes de juntar no seu computador. Se falharem, o agente não junta a mudança.
+
 Um parecer reprovado é assim (exemplo ilustrativo):
 
 > **Passos:** abrir a lista e clicar em Detalhes no item 12.<br>
@@ -120,7 +122,7 @@ O que o Start não faz: garantir programa sem erro. Teste de agente não pega tu
 
 > Quero criar um aplicativo para fazer orçamentos e mandar para o cliente em PDF.
 
-**Já tem um projeto?** O comando é o mesmo. O agente confere o que existe e onde o trabalho parou. Se o projeto usa uma versão antiga do Start, ele mostra o que muda e pede o seu sim antes de atualizar.
+**Já tem um projeto?** O comando é o mesmo. O agente confere o que existe e onde o trabalho parou. Projetos da 5.1 e da 5.2 continuam sem migração. Em versões anteriores, ele mostra o que muda e pede o seu sim antes de atualizar.
 
 A skill é só texto: arquivos Markdown na pasta [`skills/start`](skills/start). Se preferir, copie essa pasta para a pasta de skills do seu agente.
 

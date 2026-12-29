@@ -1,13 +1,28 @@
-# MIGRAR — v2, v3, v4, 5.0 ou memória incompleta
+# MIGRAR
 
-**Atualização curta 5.0 → 5.2:** na conversa inicial do próximo pedido, mostre em até 5 linhas o que muda: branch e PR em toda entrega, também no LITE; parecer no PR; a pessoa aprova o PRD e escolhe rodadas, ajudantes e se o merge pergunta. Com o ok, na branch da entrega: GP-01 vira tamanho do PR (`Sprint` se GP-07 era `branch_por_sprint`, senão `Task`); GP-02 vira `sim` (número > 0) ou `nao` (0); GP-06 vira `combinado_no_inicio`; GP-07 vira `worktree_por_entrega` se usava worktree, senão `branch_por_entrega`; GP-11 vira `pr` com GitHub ou `local` sem ele; GP-13 recebe a resposta de agora, e uma autorização antiga não vale. Atualize o bloco do `AGENTS.md` e `versao_start: 5.2.0`. Mantenha GP-04, decisões, handoffs e contadores e registre uma `DEC-xxx`.
+## Atualização curta da 5.0
 
-1. **Auditoria Somente-Leitura:**
-   - Confira versão, regras aprovadas, bloco de `AGENTS.md`, memória, branch, autorizações e trabalho em andamento. Em v2/v3, identifique também `docs/` ou `.start/`.
-   - **v4 → v5:** mostre lado a lado regras atuais e propostas. Inclua GF-04, GF-06, GF-13, GF-14, todos os `GP` que mudam e o bloco de instruções.
-   - Liste arquivos e alterações exatas. Proponha manter o trilho. Peça aprovação explícita da migração e das diferenças. Sem o sim, não grave nada.
-2. **Execução após o sim (`GF-02`):**
-   - Preserve cópia íntegra antes de substituir conteúdo (GF-02). Em v4 ou memória incompleta, complete só o que falta e atualize parâmetros aprovados no índice LITE ou em `PROJECT_GUARDRAILS.md` no FULL. Preserve IDs, pastas, decisões, históricos, alterações locais, contadores e handoffs. Registre a migração em `DECISIONS.md`. Não herde autorização de merge nem zere tentativas esgotadas.
-   - **v2 (`docs/`):** após aprovação específica, mova com `git mv` só os artefatos do processo para `.memory/`. Preserve documentação própria e cópia original. Atualize referências e converta decisões para blocos `DEC-xxx`.
-   - **Vindo da v3 (pasta `.start/` no projeto):** proponha mover `.start/` intacta para `_backup_original/dot-start-v3/`, com `_backup_original/` no `.gitignore`. Só com autorização explícita, tire `.start/` do índice com `git rm --cached -r .start`, sem apagar nada do disco.
-   - Aplique o bloco aprovado `<!-- start:inicio v5.2.0 ... -->` preservando as instruções próprias. Valide `CLAUDE.md`, registre `versao_start: 5.2.0` em `.memory/00_INDEX.md` e confirme o estado aprovado das regras. Confira os caminhos, feche com um commit de migração na branch, entregue pelo [ciclo](revisao-e-integracao.md) e retome por `CONTINUAR`.
+No próximo pedido mostre em até cinco linhas o que muda. Toda entrega, inclusive LITE, usa branch, PR e parecer (local sem GitHub). A pessoa aprova o PRD e escolhe rodadas, auxiliares e merge. Explique a automação quando aplicável. Aguarde ok.
+
+Na branch, preserve GP-04, decisões, handoffs e contadores. Converta usando os valores antigos:
+
+| Parâmetro | Novo valor |
+|---|---|
+| GP-01 | Sprint se GP-07 era branch_por_sprint, senão Task |
+| GP-02 | sim se número positivo, nao se zero |
+| GP-06 | combinado_no_inicio |
+| GP-07 | worktree_por_entrega se usava worktree, senão branch_por_entrega |
+| GP-11 | pr com GitHub, local sem |
+| GP-13 | resposta atual, descarte autorização antiga |
+
+Atualize bloco AGENTS.md e `versao_start: 5.3.0` no índice. Registre DEC.
+
+## v2 a v4 ou memória incompleta
+
+1. Só leia versão, regras aprovadas, bloco AGENTS.md, memória, branch, permissões e trabalho aberto. Localize docs ou .start.
+2. Liste arquivos e diferenças exatas. Na v4 compare lado a lado GF-04, 06, 13, 14, parâmetros alterados e bloco. Proponha manter o trilho. Espere autorização explícita para migração e diferenças.
+3. Na branch, preserve cópia integral antes de substituir. Não herde autorização de merge nem zere rodadas.
+   - v4 ou incompleta → complete lacunas e parâmetros aprovados no índice LITE ou PROJECT_GUARDRAILS.md FULL. Preserve IDs, pastas, decisões, histórico, alterações locais, contadores e handoffs.
+   - v2 → com sim específico, `git mv` só dos arquivos de processo de `docs/` para `.memory/`. Preserve docs próprias e original. Atualize referências e converta decisões em DEC-xxx.
+   - v3 → proponha mover `.start/` intacta para `_backup_original/dot-start-v3/` ignorado no Git. Só com autorização explícita use `git rm --cached -r .start` sem apagar do disco.
+4. Aplique bloco aprovado preservando instruções próprias. Valide CLAUDE.md, caminhos e regras aprovadas. Registre `versao_start: 5.3.0` no índice e migração em DECISIONS.md. Commit na branch, [ciclo](revisao-e-integracao.md) e CONTINUAR.

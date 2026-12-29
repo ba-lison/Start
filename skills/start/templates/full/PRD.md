@@ -26,6 +26,7 @@
 
 ## Como vamos saber que ficou pronto
 - [exemplo com valores reais] → [o que tem que aparecer]
+- [Se houver testes automáticos, explique em uma frase o que vão conferir.]
 
 ## O que fica de fora agora
 - [o que não será feito nesta entrega]

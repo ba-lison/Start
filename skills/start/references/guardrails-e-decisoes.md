@@ -1,23 +1,22 @@
-# Guardrails, Decisões (`D-01`..`D-12`) e Formato `.memory/`
+# Decisões, parâmetros, prova e memória
 
-> Ler quando: aprovar guardrails, dúvida sobre decisão humana, limite de rodadas ou escrita em `.memory/`.
+## Decisões (GF-06)
 
----
+Escolha a técnica e avise em uma linha. Ajuste de SDD sem mudar PRD cabe ao agente. Pergunte nos casos abaixo e nos extras do projeto.
 
-## 1. Decisões de Escopo e Implementação (`GF-06`)
+| ID | Decisão humana |
+|---|---|
+| D-01 | Mudança de escopo, requisito ou prioridade não dedutível do pedido |
+| D-05 | Segurança, acesso, privacidade ou dados sensíveis |
+| D-06 | Custo, chamada paga ou ação irreversível |
+| D-07 | Ação da GF-02 |
+| D-09 | Desvio de índice, PRD, tarefa ou decisão ativa |
+| D-10 | Aceitar risco, reduzir ou pular verificação, marcar etapa N/A |
+| D-11 | Mudar trilho, modo ou parâmetro |
+| D-12 | Intenção incerta no legado |
 
-Escolha técnica dentro do escopo não se pergunta: decida, execute e avise em uma linha. Peça decisão humana nestes casos (D-02, D-03, D-04 e D-08 só existem em registros antigos):
-- **`D-01`** Mudança de escopo, requisitos ou prioridades que não possa ser inferida do pedido;
-- **`D-05`** Segurança, autenticação, permissões, privacidade ou tratamento de dados sensíveis;
-- **`D-06`** Custo financeiro, chamada externa paga ou ação irreversível;
-- **`D-07`** Apagar, mover, renomear ou substituir por inteiro algo que já existia (GF-02);
-- **`D-09`** Desvio do escopo aprovado (`00_INDEX.md`, `PRD`, `Task` ou `DEC` ativa). Ajuste no SDD que não muda o PRD é do agente;
-- **`D-10`** Aceitar risco conhecido, reduzir/pular verificação ou marcar etapa como `N/A`;
-- **`D-11`** Mudar trilho (`LITE` ↔ `FULL`), modo ou parâmetro de guardrail;
-- **`D-12`** Escopo deduzido de código legado que o pedido não esclarece.
+D-02, D-03, D-04 e D-08 só em registros antigos. Explique o efeito sem jargão, salvo GP-12 desenvolvedor.
 
-### Formato Padrão de Pergunta e Registro Imediato (`DEC-xxx`)
-Em português simples, pelo efeito para a pessoa, sem termo técnico (salvo GP-12 `desenvolvedor`).
 ```text
 PERGUNTA — [tema curto]
 Contexto: [1–2 linhas diretas do que está em jogo]
@@ -25,65 +24,61 @@ A) [opção recomendada] — [consequência prática]
 B) [alternativa] — [consequência prática]
 Recomendo: A, porque [motivo em 1 linha].
 ```
-- Antes do ok, as respostas ficam na conversa. Depois dele, na branch da entrega, a cada resposta ou instrução que configure `D-01`..`D-12`, **anexe** em `.memory/DECISIONS.md` (`DEC-001`, `DEC-002`...) usando `templates/core/DECISIONS.md` e confirme em 1 linha (`Registrado como DEC-xxx.`).
-- Decisão que substitui outra cria nova entrada `DEC-yyy` (`substitui: DEC-xxx`). Não edite nem apague a antiga: a entrada citada em `substitui:` passa a valer como substituída.
-- No trilho `FULL`, decisões arquiteturais duradouras também ganham ADR curto em `.memory/adrs/ADR-NNNN.md` (`templates/full/ADR.md`).
 
----
+Até o ok, mantenha respostas na conversa. Depois, anexe cada decisão ou instrução desses tipos na branch em `.memory/DECISIONS.md` pelo [molde](../templates/core/DECISIONS.md). Numere desde DEC-001. Confirme “Registrado como DEC-xxx.” Nova decisão com `substitui: DEC-xxx` invalida a citada sem editar o passado.
+No FULL, decisão técnica duradoura ganha [ADR](../templates/full/ADR.md) em `.memory/adrs/ADR-NNNN.md`.
 
-## 2. Parâmetros GP-01 a GP-13
+## Parâmetros
 
-Na conversa inicial, pergunte só GP-02, GP-04, GP-12 e GP-13. Os demais seguem o padrão.
+Pergunte só GP-02, 04, 12 e 13. Grave no índice LITE ou em `.memory/PROJECT_GUARDRAILS.md` APPROVED com DEC no FULL.
 
-| ID | Parâmetro | Padrão Recomendado | Opções Válidas |
-| :--- | :--- | :--- | :--- |
-| `GP-01` | Tamanho de cada PR *(só `FULL`)* | `Sprint` | `Sprint` \| `Task` |
-| `GP-02` | Agentes auxiliares | escolha da pessoa | `sim` \| `nao`. Sem teto numérico: a quantidade acompanha as rodadas combinadas |
-| `GP-03` | Máximo de caracteres do relatório de execução ou do resumo do parecer. Parecer completo sem esse teto | `500` | Inteiro `200..500` |
-| `GP-04` | Rodadas por entrega (versão + teste) | `3` | Inteiro `≥ 1` |
-| `GP-05` | Commit local ao fechar unidade | `automatico_ao_concluir` | `automatico_ao_concluir` \| `pedir_antes` |
-| `GP-06` | Ações remotas | `combinado_no_inicio` (envio da branch, PR, comentários e correções da entrega) | `combinado_no_inicio` \| `pedir_sempre` |
-| `GP-07` | Branch de trabalho | `branch_por_entrega` | `branch_por_entrega` \| `worktree_por_entrega` |
-| `GP-08` | Áreas protegidas extras | `nenhuma além de segredos` | Lista de pastas/arquivos intocáveis sem permissão |
-| `GP-09` | Idioma dos registros | `pt-BR` | `pt-BR` \| `en` \| outro |
-| `GP-10` | Gatilho de pausa de chat (`PAUSED`) | `compactacao_ou_40_msgs` | Compactação de contexto ou limite de msgs |
-| `GP-11` | Integração | `pr` com GitHub, `local` sem GitHub | `pr` \| `local` (branch e merge no computador) |
-| `GP-12` | Perfil do usuário | `nao_desenvolvedor` | `nao_desenvolvedor` \| `desenvolvedor` |
-| `GP-13` | Merge depois do APROVADO | `perguntar` | `perguntar` \| `juntar_sozinho`. Ausente ou com outro valor, vale `perguntar` |
+| ID | Padrão | Alternativa ou limite |
+|---|---|---|
+| GP-01 PR no FULL | Sprint | Task |
+| GP-02 auxiliares | sim | nao. Quantidade acompanha rodadas |
+| GP-03 caracteres do relatório ou resumo | 500 | 200–500 inteiros, parecer integral sem teto |
+| GP-04 rodadas por entrega | 3 | inteiro ≥ 1 |
+| GP-05 commit local | automatico_ao_concluir | pedir_antes |
+| GP-06 ações remotas | combinado_no_inicio | pedir_sempre |
+| GP-07 branch | branch_por_entrega | worktree_por_entrega |
+| GP-08 proteção | segredos | acrescente caminhos intocáveis sem permissão |
+| GP-09 registros | pt-BR | en ou outro |
+| GP-10 pausa | compactacao_ou_40_msgs | compactação ou limite de mensagens |
+| GP-11 integração | pr com GitHub | local sem GitHub |
+| GP-12 perfil | nao_desenvolvedor | desenvolvedor |
+| GP-13 merge | perguntar | juntar_sozinho |
 
-- Se faltar acesso para enviar ou abrir o PR, pare e explique, sem cair em commit na principal.
-- No `LITE`, resuma os parâmetros aprovados em `.memory/00_INDEX.md`. No `FULL`, grave-os em `.memory/PROJECT_GUARDRAILS.md` com `status: APPROVED` e uma `DEC-xxx`.
+## Prova (GF-04)
 
----
+### Quando automatizar
 
-## 3. Verificação Proporcional ao Risco (`GF-04`) e Circuit Breaker (`GF-09`)
+- Código que calcula, aplica regras, guarda dados ou vai crescer → configure uma suíte com um comando que rode todos os testes e falhe se qualquer um falhar. Registre no índice LITE ou DELIVERY.
+- Só texto, página simples, protótipo ou ajuste visual → prova direta, sem criar automação por isso. Mantenha as verificações existentes. Em protótipo com regra ou cálculo real, cubra essa lógica.
+- Projeto existente → reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco e cubra-o na entrega, sem exigir cobertura total para avançar.
+- Escolha a ferramenta. No resumo LITE ou no PRD, diga apenas o efeito, por exemplo “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
+- GitHub → faça o comando rodar em cada PR no GitHub Actions (`pull_request`, inclusive a cada atualização). Use um fluxo de testes sem segredos, com permissões mínimas. Aproveite o fluxo existente. Não duplique nem deixe filtros pularem a suíte. Sem GitHub → rode antes de cada merge. [Condições para integrar, seção 5](revisao-e-integracao.md).
+- Repositórios privados têm limite de minutos gratuitos. Antes de ativar ou disparar algo que possa cobrar, avise e espere sim específico. Enquanto isso, prossiga só com trabalho local sem custo.
+- Automação detecta regressões. Outro agente ainda testa o uso real. Nunca apague, pule ou afrouxe teste para passar. Proibidos testes de fachada e simulações viciadas.
 
-- **Risco Baixo** (docs, copy, config simples, UI isolada): inspeção de diff + lint/typecheck ou teste rápido do módulo.
-- **Risco Médio** (regra de negócio, endpoint, CLI, refatoração): testes direcionados + build/typecheck limpo + checagem de chamadores (`grep` em quem consome a função alterada).
-- **Risco Alto** (autenticação, cobrança/dinheiro, migração de banco, segurança, release): suíte ampla + casos negativos/borda + build de artefato real + plano claro de rollback.
+### Antes de implementar, escolha por comportamento
 
-### TDD e prova direta (GF-04)
+1. Regra, cálculo, API ou erro reproduzível com execução confiável → TDD. Escreva teste pequeno, observe falha pelo motivo esperado, implemente o mínimo, rode até passar e reorganize mantendo verde. Cubra borda e preservação.
+2. Já passou ou ambiente quebrou → investigue. Falha esperada não gasta rodada. Só faça commit junto do código que passa. Identifique teste escrito depois.
+3. Texto, docs ou visual → confira contra o aceite, execute exemplos ou mostre tela. CAD → registre aplicativo, versão, desenho de referência, ação e resultado real. Teste lógica isolável separadamente.
+4. Sem execução confiável, combine prova alternativa real. Prova obrigatória ausente bloqueia. Redução exige D-10. Instalação segue GF-07.
+5. Some a verificação pelo risco. Registre critério, prova e resultado no handoff.
 
-Escolha por comportamento antes de implementar. Registre o critério, a prova e o resultado no handoff. Aplique também as verificações de risco acima.
+| Risco | Verifique |
+|---|---|
+| Baixo (texto, configuração simples, interface isolada) | Diff e lint/typecheck ou teste rápido do módulo |
+| Médio (regra, endpoint, CLI, refatoração) | Testes dirigidos, build/typecheck limpo e chamadores via grep |
+| Alto (login, dinheiro, migração, segurança, release) | Suíte ampla, negativos, bordas, build real e plano de volta |
 
-- Regra de negócio, cálculo, API ou erro reproduzível com execução confiável → **TDD**. Escreva um teste pequeno, rode e observe a falha pelo motivo esperado. Implemente o mínimo, rode até passar e reorganize o código mantendo o teste verde. Inclua caso de borda e proteja o que já funcionava.
-- Teste que já passa ou ambiente quebrado não prova a falha. Investigue antes de avançar. A falha esperada faz parte da construção, não gasta rodada e só entra em commit com o código que a faz passar. Identifique teste posterior como tal.
-- Texto, documentação ou visual → confira a mudança contra o aceite, execute exemplos ou mostre a tela. Integração CAD → registre aplicativo, versão, desenho de referência, ação e resultado real. Teste a lógica isolável separadamente.
-- Sem execução confiável, combine uma prova alternativa real. Uma prova obrigatória ausente bloqueia. Reduzir o combinado exige D-10. Instalar infraestrutura requer GF-07.
+## Escrita em `.memory/`
 
-### Bloqueio (GF-09)
-
-Ao atingir o [limite](revisao-e-integracao.md), registre em `.memory/BLOQUEIO_<UNIDADE>.md` (no `FULL`: `.memory/TASKS/BLOQUEIO_<UNIDADE>.md`), com `templates/core/BLOQUEIO.md` e sem `git reset` destrutivo.
-
----
-
-## 4. Regras de Escrita LLM-First para `.memory/`
-
-1. **Cabeçalho obrigatório em todo arquivo de `.memory/`:** título e as linhas `> propósito:`, `> ler quando:` e `> atualizar quando:`, como nos moldes.
-2. **Zero gordura:** frases imperativas curtas, caminhos exatos entre crases relativos à raiz do projeto (ex: `.memory/DECISIONS.md`), datas `YYYY-MM-DD`, estados em inglês maiúsculo (`APPROVED`, `READY`, `RUNNING`, `PAUSED`, `BLOCKED`, `DONE`).
-3. **Fato vs. Hipótese:** nunca misture dedução com fato confirmado. Deduções não confirmadas levam prefixo explícito `hipótese:`.
-4. **Política de mutação de cada arquivo:**
-   - **Fotografia (sobrescrever mantendo enxuto; o Git guarda o histórico):** `00_INDEX.md`, `PROJECT_CONTEXT.md`, `DELIVERY.md`, `TASKS/INDEX.md`, e no `LITE` o `HANDOFF.md`.
-   - **Histórico (somente anexar no fim; nunca apagar linhas):** `DECISIONS.md`, `CHANGELOG.md`, `PENDENCIAS_FUTURAS.md`.
-   - **Imutável após fechado (no `FULL`):** `TASKS/HANDOFF_<UNIDADE>.md` (fecha no merge da entrega), `BLOQUEIO_*.md`, `DIAGNOSTICO*.md`, `ADR-*.md` aceitos e `RELEASE_*.md` (correção posterior entra apenas como seção anexada `## Correção YYYY-MM-DD`).
-5. **O que NUNCA entra em `.memory/`:** segredos/tokens (`GF-03`), dumps gigantes de logs brutos (registre apenas comando + resultado resumido), nem cópias inteiras de código-fonte (aponte o caminho do arquivo).
+- Título e linhas `> propósito:`, `> ler quando:` e `> atualizar quando:` em cada arquivo.
+- Use imperativos curtos, caminhos relativos à raiz entre crases, datas YYYY-MM-DD e estados em inglês maiúsculo. Prefixe deduções com `hipótese:`.
+- Atualize em lugar `00_INDEX.md`, `PROJECT_CONTEXT.md`, `DELIVERY.md`, `TASKS/INDEX.md` e `HANDOFF.md` LITE.
+- Só anexe em `DECISIONS.md`, `CHANGELOG.md` e `PENDENCIAS_FUTURAS.md`.
+- Fechados são imutáveis (handoff FULL após merge, bloqueio, diagnóstico, ADR aceito, release). Só anexe `## Correção YYYY-MM-DD`.
+- Sem segredos, logs brutos extensos ou código integral. Registre comando, resultado curto e caminho.

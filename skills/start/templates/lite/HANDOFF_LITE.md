@@ -1,29 +1,23 @@
-# HANDOFF ATUAL — [NOME DO PROJETO]
+# HANDOFF ATUAL — [Projeto]
 
-> propósito: registro enxuto da última sessão para retomada imediata sem perda de contexto
-> ler quando: início do próximo chat (junto com `00_INDEX.md` e `git status`)
-> atualizar quando: fechamento de toda sessão (sobrescrever mantendo enxuto; o Git preserva o histórico anterior)
+> propósito: retomar sessão LITE
+> ler quando: abrir chat com índice e Git
+> atualizar quando: fechar sessão, substituir resumo
 > data: YYYY-MM-DD
 > status_sessao: [DONE | PAUSED | BLOCKED]
 
-## O Que Foi Feito
-- [resumo direto das entregas e arquivos alterados]
+## Resultado
+- [objetivo, entrega e caminhos]
+- Prova: [requisito e critério, TDD vermelho → verde ou prova direta justificada, comando, resultado e limites]
+- Entrega: [branch, base, destino, PR ou local, commit aprovado]
+- Parecer: [rodada n/GP-04 · teste k, agente e força, versão e principal testadas, resultado, link ou parecer local integral]
+- Decisões: [DEC e resumo | nenhuma]
+- Pendências: [IDs no índice | nenhuma]
 
-## Verificação Comprovada
-- [critério, TDD ou prova direta, comando e resultado observado, limitações]
-- **Entrega:** [branch, base, destino, PR #n ou local, commit aprovado]
-- **Parecer:** [rodada n/GP-04 · teste k, quem testou, força do teste, versão e principal testadas e resultado. Sem GitHub, o parecer inteiro aqui]
+## Pausa ou bloqueio
+- [passo, versão, rodada n/GP-04, motivo, tentativas e arquivos sem commit]
 
-## Decisões Desta Sessão
-- `[nenhuma | DEC-xxx: resumo em 1 linha]`
-
-## Se `PAUSED` ou `BLOCKED` (Onde Parei & Rodadas Usadas)
-- [passo, versão, rodada n/GP-04 e motivo. Construção parada: o tentado e os arquivos sem commit]
-
-## Pendências / Próximo Passo
-- [próxima entrega ou ID da pendência no índice]
-
-## Prompt para o Próximo Chat
+## Próxima conversa
 ```text
-Continue o projeto lendo `.memory/00_INDEX.md` e `.memory/HANDOFF.md`, confira o `git status`/`HEAD` atual e siga o próximo passo combinado: [próximo passo].
+/start Continue lendo `.memory/00_INDEX.md` e `.memory/HANDOFF.md`. Confira Git e HEAD, avise e siga [próximo passo, ID e arquivo].
 ```

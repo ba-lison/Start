@@ -1,7 +1,8 @@
 # SPRINT `BUILD[NNN]_S[YY]` — [OBJETIVO FUNCIONAL]
 
-> propósito: definir o incremento funcional verificável da Sprint e a ordem de suas Tasks
-> ler quando: execução das Tasks desta Sprint e seu fechamento (`_CLOSE`)
+> propósito: entrega e ordem das tarefas
+> ler quando: executar ou fechar Sprint
+> atualizar quando: planejar e fechar
 > estado: [PLANNED | RUNNING | PAUSED | BLOCKED | DONE]
 
 ## Objetivo Demonstrável da Sprint

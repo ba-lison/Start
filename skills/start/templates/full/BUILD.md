@@ -1,7 +1,8 @@
 # BUILD[NNN] — [NOME DO MARCO DE ENTREGA]
 
-> propósito: agrupar as Sprints necessárias para entregar um marco completo de produto
-> ler quando: planejamento e acompanhamento da Build ativa
+> propósito: marco de entrega
+> ler quando: planejar ou acompanhar Build
+> atualizar quando: planejar e fechar
 > estado: [PLANNED | BUILDING | VERIFIED | RELEASED]
 > prd: `.memory/prd/PRD-[NNN].md`
 > sdd: `.memory/sdd/SDD-[NNN].md`
@@ -15,5 +16,6 @@
 
 ## Critérios de Pronto da Build
 - [ ] Todas as Sprints em `DONE`
+- [ ] Automação prevista no SDD coberta na primeira tarefa aplicável
 - [ ] Todos os `RF`/`RNF` do escopo verificados
 - [ ] Build limpa + registro em `.memory/RELEASES/RELEASE_BUILD[NNN].md`

@@ -1,63 +1,65 @@
 # Revisão e integração
 
-Leia antes de entregar em qualquer trilho e ao retomar um PR. Este arquivo é a única fonte do ciclo de entrega.
+## 1. Papéis e referências
 
-## 1. Papéis
+- Coordenador conversa, mantém a memória, integra e publica o trabalho dos auxiliares.
+- A constrói (coordenador ou auxiliar). B testa (GF-14). A cada reprovação, C corrige e D testa, ambos inéditos no PR. Siga os [contratos](contrato-subagente.md) ou a seção 7.
+- `<principal>` = `origin/<nome>` após `git fetch` ou branch local sem remoto. `<destino>` = branch local `<nome>`.
+- Sem GitHub, branch local vale pelo PR e handoff pelos comentários.
 
-- **Coordenador:** a conversa com a pessoa. Faz a conversa inicial, mantém `.memory/`, explica o resultado e faz o merge. Com auxiliares, faz também os commits, envios e publicações deles.
-- **A, quem constrói:** o coordenador ou um auxiliar.
-- **B, quem testa:** outro agente, escolhido por GF-14, que não construiu nada nessa entrega.
-- **C, quem corrige, e D, quem testa de novo:** agentes que ainda não participaram do PR.
+## 2. Antes de trocar arquivos ou enviar
 
-`<principal>` é a referência de comparação da principal: `origin/<nome>` depois de `git fetch`, ou a branch local sem remoto. `<destino>` é a branch local `<nome>`, onde acontece o merge sem GitHub; sem remoto, as duas são a mesma. Sem GitHub, a branch local faz o papel do PR, e o handoff, o dos comentários.
+### Proteja os arquivos fora do Git
 
-## 2. Regras gerais
+Antes de cada switch, merge ou outra troca de arquivos, compare na raiz as duas listas.
 
-1. **Código só vira commit depois de passar na prova de quem o fez.** Vale também para principal trazida e pausa. O que falhou e o tentado, anotado no handoff, ficam na pasta da entrega sem commit (seção 6). Com GitHub, depois de cada commit, envie a branch sem forçar. Abra o PR quando a entrega estiver pronta para o teste independente. No FULL, siga a ordem da [fase 04](fases-full.md). Antes de cada envio, confira cada commit que vai, inclusive memória (regra 7), e que ele só tem os efeitos ditos na conversa inicial. Só peça teste quando o topo do PR (`gh pr view <n> --json headRefOid`; sem GitHub, da branch) for o commit a testar e `git merge-base --is-ancestor <principal> <commit>` sair com 0.
-2. **O repasse cita o PR se ele existe, e a branch se ainda não existe,** com ou sem GitHub: "/start teste o PR 12" ou "/start corrija a branch `corrige-detalhes`" (no Codex, `$start`).
-3. **Todo teste gera um parecer próprio, e vale o mais recente da versão atual.** O parecer leva `Rodada n/<GP-04> · teste k`, em que k conta os testes daquela rodada (1, 2...). Antes de publicar, procure esse número no PR (`gh pr view <n> --comments`) ou no handoff: se o parecer já está lá, não publique de novo; se outro ocupa o número, use o seguinte. Nunca descarte um resultado novo. A seção 5 diz o que muda a versão.
-4. **O merge só junta o que foi testado, e isso se confere antes e depois** (seção 5), porque outro commit pode entrar na principal nesse meio-tempo.
-5. **Sem volta viável, não há merge.** O modo de voltar atrás descrito no PR e no resumo de entrega precisa estar disponível agora. Se não estiver, pare e explique.
-6. **Arquivo da pessoa fora do Git não é substituído.** Antes de `git merge`, `git switch` ou outro comando que troque arquivos da pasta, compare na raiz duas listas, sendo `<outro>` o commit que chega. A primeira, o que muda, é `git -c core.quotepath=true diff --name-only --no-renames HEAD <x>`: `<x>` é `<outro>` em `git switch` e `--ff-only` e, nos demais merges, a árvore, primeira linha de `git merge-tree --write-tree HEAD <outro>`, que a dá até com conflito (saída 1). A segunda, o que está fora do Git, é `git -c core.quotepath=true ls-files --others --directory --no-empty-directory -x .memory/_rascunho/` e `git submodule status`. Pare se um caminho da primeira for igual a um da segunda, ficar dentro dele ou contê-lo, sem diferenciar maiúsculas nem acentos (códigos com `\`), se ficar em `.memory/_rascunho/`, se um comando falhar ou não der a árvore (Git antes da 2.38) ou na dúvida. Diga à pessoa qual arquivo é, sem abrir, e pergunte (GF-02).
-7. **Nenhum segredo sobe (GF-03).** Antes de cada envio, rode as buscas 1 e 2, que mostram só o commit e o arquivo. Resolvida a 2, leia com 3 e 4 as mensagens e tudo o que vai, inclusive memória. No primeiro envio da principal, use `HEAD` no lugar de `<principal>..HEAD`.
+1. `git -c core.quotepath=true diff --name-only --no-renames HEAD <x>`. Em switch ou avanço `--ff-only`, use o commit que chega. Nos demais merges use a árvore da primeira linha de `git merge-tree --write-tree HEAD <outro>`, inclusive com conflito (saída 1).
+2. `git -c core.quotepath=true ls-files --others --directory --no-empty-directory -x .memory/_rascunho/` e `git submodule status`.
+
+Compare caminhos decodificados (escapes com `\`), ignorando caixa e acentos. Pare se coincidirem, um contiver o outro, a mudança atingir `.memory/_rascunho/`, faltar árvore (Git anterior a 2.38), houver falha ou dúvida. Cite o caminho sem abrir e pergunte (GF-02).
+
+### Busca de segredos antes de cada envio
+
+Confira todos os commits, inclusive memória, e os efeitos combinados. Rode 1 e 2, que só indicam commit e arquivo. Resolva alertas antes de ler mensagens e alterações com 3 e 4. No primeiro envio da principal troque `<principal>..HEAD` por `HEAD`.
+
    ```text
    1) git log -i -E --diff-merges=remerge --format='%h %s' --name-only -G'[sr]k_live_|whsec_|(^|[^a-z0-9])sk-[a-z0-9_-]{20}|gh[pousr]_[a-z0-9]{30}|github_pat_|AKIA[0-9A-Z]{16}|AIza[0-9a-z_-]{30}|xox[abprs]-|PRIVATE KEY-----|://[^ /:@]+:[^ /@]+@|(senha|password|passwd|secret|api_?key)[a-z_]*[^a-z0-9]{1,5}[a-z0-9/+_-]*[0-9][a-z0-9/+_-]{2}|token[a-z_]*[^a-z0-9]{1,5}[a-z0-9/+_-]*([a-z][_-]?[0-9]|[0-9][_-]?[a-z])[a-z0-9/+_-]{2}' <principal>..HEAD
    2) git -c core.quotepath=false log --diff-merges=remerge --no-renames --diff-filter=AMT --format='%h %s' --name-only <principal>..HEAD -- ':(top,glob,icase)**/.env*' ':(top,icase)*.pem' ':(top,icase)*.key' ':(top,icase)*.pfx' ':(top,glob,icase)**/id_rsa*' ':(top,icase)*credentials*' ':(top,exclude,glob,icase)**/.env.example'
    3) git log --format='%h %B' <principal>..HEAD
    4) git log -p --diff-merges=remerge --no-renames --diff-filter=d <principal>..HEAD
    ```
-   **Arquivo na busca 2:** não abra nem envie. Siga só se você mesmo o escreveu nesta entrega, sem valor real, ou se a pessoa confirmar que não tem segredo; nesse caso, acrescente `-- ':(top)' ':(top,exclude,literal)<arquivo>'` à 4, com o caminho que a busca 2 mostrou.
 
-   **Valor real em qualquer uma:** não envie. Refaça os commits locais sem o valor, porque apagar num commit novo não o tira do histórico. Já enviado é vazamento: pare e peça a troca da chave. A busca não pega tudo: senha comum só aparece lendo. Releia também o texto do PR e o parecer. Se um comando falhar, não envie.
+- Busca 2 encontrou arquivo → não abra nem envie. Só prossiga se o criou nesta entrega sem valor real ou a pessoa confirmou ausência de segredo. Exclua-o de 4 com `-- ':(top)' ':(top,exclude,literal)<arquivo>'`.
+- Revise também PR e parecer. Senha comum pode escapar. Comando falhou → não envie.
+- Valor real → não envie. Refaça os commits locais sem o valor. Apagar depois mantém o histórico. Já enviado → pare e peça troca da chave.
 
 ## 3. Ciclo da entrega
 
-1. **Branch.** Antes de editar qualquer arquivo, inclusive `.memory/`, crie a branch da entrega a partir da principal atualizada (GP-07 e regra 6). Nada vai direto para a principal. Em repositório sem nenhum commit, crie antes a principal com um commit vazio; se ela falta no remoto, peça o sim para enviá-la.
-2. **A constrói.** Faz a mudança com a prova de GF-04, faz os commits (GF-11) e segue a regra 1. A descrição do PR diz, em linguagem simples, o que muda, como testar, os riscos e como voltar atrás. O handoff registra branch, base e número do PR.
-3. **B testa de verdade.** Antes de chamar B, quem constrói, corrige ou coordena atualiza a branch: se ela não contém a principal, traga-a com `git merge --no-ff --no-commit <principal>` (regra 6), rode a prova e siga a regra 1. Se já há um merge pendente da tentativa anterior (`git rev-parse -q --verify MERGE_HEAD` responde), continue nele em vez de repetir o comando. Um conflito aí é resolvido por quem constrói ou corrige, como parte da versão. B nunca faz merge nem commit. Recebe só o PR ou a branch, os critérios combinados e as provas de A e segue o [contrato de teste](contrato-subagente.md).
-4. **APROVADO.** Siga a seção 5.
-5. **REPROVADO.** C corrige no mesmo PR, com commits novos na mesma branch. D testa a versão nova. Repita com um par novo até aprovar ou acabar o limite (seção 6).
-6. **INCOMPLETO.** Faltou ambiente, acesso ou material, ou o topo não era o pedido (regra 1). Resolva o que faltou e peça novo teste. Se depender da pessoa (senha, acesso, custo), pare e explique.
+1. Antes de editar até a memória, crie a branch da entrega da principal atualizada (GP-07, seção 2). Sem commits, inicie a principal com commit vazio. Se faltar no remoto, peça autorização para enviá-la.
+2. A configura a automação aplicável e executa [GF-04](guardrails-e-decisoes.md) e GF-11. No GitHub, envie a branch após cada commit (seção 2, GP-06). Sem acesso a envio ou PR, pare e explique.
+3. Abra o PR pronto para teste independente, no FULL após os [fechamentos](fases-full.md). Explique mudança, como testar, riscos e volta. Registre branch, base e PR no handoff.
+4. Antes de chamar B ou D, atualize a principal. Se faltar na branch, A, C ou coordenador traz com `git merge --no-ff --no-commit <principal>` (seção 2). Se `git rev-parse -q --verify MERGE_HEAD` responder, continue o merge pendente. Resolva conflitos, prove e siga GF-11 e o item 2.
+5. Só peça teste se `gh pr view <n> --json headRefOid` (localmente, topo da branch) corresponder ao commit a testar e `git merge-base --is-ancestor <principal> <commit>` sair com 0.
+6. Registre o parecer (seção 4). Aplique o limite da seção 6.
 
-Com auxiliares (`GP-02 = sim`), o coordenador abre cada papel pelo [contrato](contrato-subagente.md). Sem auxiliares, siga a seção 7.
+| Resultado | Próxima ação |
+|---|---|
+| APROVADO | Seção 5 |
+| REPROVADO | C corrige na mesma branch e PR. D testa a nova versão |
+| INCOMPLETO | Corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique |
 
 ## 4. Parecer
 
-Formato no [contrato de teste](contrato-subagente.md). Com uma conta só, o GitHub não deixa aprovar o próprio PR, então o resultado fica num comentário, e isso basta.
+Cada teste tem parecer próprio `Rodada n/<GP-04> · teste k`, k começa em 1 por rodada. Vale o mais recente da versão atual (seção 5).
+Confira `gh pr view <n> --comments` ou handoff. Não duplique parecer publicado. Número ocupado por outro → use o próximo livre. Preserve todo resultado novo.
 
-Cada parecer tem um só publicador (regra 3). Com auxiliares, o coordenador publica no PR o texto sem mudança. Sem auxiliares, publica a própria conversa de teste. Sem GitHub, ou se não der para comentar, quem testa grava o parecer completo, sem commit e sem sobrescrever, no arquivo `.memory/_rascunho/PARECER_...` do [contrato de teste](contrato-subagente.md). O coordenador o registra sem mudança no handoff da branch, num commit só com o parecer e o estado.
+- No PR basta comentário, inclusive com conta única. Só o coordenador publica o parecer intacto do auxiliar. Sem auxiliares, a conversa de teste publica.
+- Sem GitHub ou sem comentário, o testador grava o [parecer local](contrato-subagente.md). O coordenador transcreve integralmente no handoff da branch em commit só de parecer e estado. Se a suíte estiver vermelha, mantenha o registro local até a prova passar.
 
-Todo achado diz se acontece no uso normal, qual é a gravidade e se reprova.
+Para cada achado, indique uso, gravidade e decisão.
 
-**Uso normal ou raro.** Uso normal é o caminho até o resultado combinado, com os deslizes de qualquer pessoa: clicar duas vezes, deixar um campo vazio, fechar no meio, ficar sem internet. Caso escrito nos critérios combinados também conta como uso normal. Quem testa escreve no achado os passos de uma pessoa comum até o problema. Se não conseguir, o caso é raro.
-
-**Gravidade pela percepção da pessoa:**
-- **Grave:** percebe em um segundo de uso.
-- **Médio:** aparece prestando atenção.
-- **Menor:** só comparando lado a lado.
-- Falha sem sinal visual, como exposição de dados, pode ser grave pelo efeito. Indique o cenário e a prova técnica.
-
-**O que reprova:**
+- Normal inclui critérios escritos e caminho comum, com erros como duplo clique, campo vazio, interrupção e queda de conexão. Descreva passos de uma pessoa comum. Sem eles, é raro.
+- Grave aparece em um segundo, médio exige atenção, menor só lado a lado. Falha invisível pode ser grave pelo efeito. Dê cenário e prova técnica.
 
 | Achado | Resultado |
 | --- | --- |
@@ -67,50 +69,68 @@ Todo achado diz se acontece no uso normal, qual é a gravidade e se reprova.
 | Raro, mas o teste provou um estrago sem volta, como apagar arquivo da pessoa ou vazar senha | Reprova |
 | Qualquer outro caso raro, mesmo grave ou com regressão | Vira pendência e não segura o merge |
 
-Exemplos: um arredondamento discreto que muda o total contratado reprova; espaçamento sem efeito no combinado não reprova. Travar ao clicar duas vezes em Salvar reprova; travar só com um nome de 300 letras vira pendência.
-
-Pendência anota-se uma vez em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou em `.memory/00_INDEX.md` (LITE). Achado refutado ou duplicado leva motivo curto e sai. Zero bloqueios aprova; não peça outra passada só por sugestões. Problema do PR fica no PR.
+Uma pendência por achado em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.memory/00_INDEX.md` (LITE). Descarte duplicado ou refutado com motivo. Sem bloqueios, aprove. Sugestão não exige nova passada. Problema do PR fica no PR.
 
 ## 5. Merge (GF-13)
 
-1. Com o APROVADO vigente (regra 3), siga `GP-13`:
-   - **`perguntar`:** mostre o [resumo de entrega](../templates/full/DELIVERY.md) com o número do PR e pergunte "Posso fazer o merge?". Se não couber em linguagem simples, divida a entrega.
-   - **`juntar_sozinho`:** registre o parecer e o estado no handoff da branch, faça os itens 2 a 5 sem perguntar e mostre depois o mesmo resumo, dizendo que já entrou.
-   - **Pergunte mesmo com `juntar_sozinho`** se o merge publica para clientes ou custa dinheiro, ou se a entrega apaga, move ou substitui algo que já era da pessoa ou mexe com senha, login, permissão ou segurança. A pergunta diz isso com clareza, e o mesmo sim cobre o merge e o efeito.
-2. Com o sim ou `juntar_sozinho`, confira logo antes do merge:
-   - **Branch:** `git diff --stat <aprovado> <atual>` só mostra arquivos de handoff, índice (`00_INDEX.md`, `TASKS/INDEX.md`) e pendências (`PENDENCIAS_FUTURAS.md`), e o `git diff` deles só traz o parecer, o estado da entrega e as pendências desse parecer. Essa é a lista inteira. Qualquer outra mudança, como critério ou decisão em `DECISIONS.md` ou arquivo do produto, é versão nova.
-   - **Principal:** atualize a referência e confira que `git rev-parse <principal>` é a principal testada do parecer.
-   - **Volta:** regra 5.
-   - O destino é o combinado, não há conflito, as verificações obrigatórias passaram e os efeitos do merge são os combinados. Respeite as proteções existentes e nunca as contorne.
-3. Se algo mudou, não junte. Versão nova vai ao teste na rodada seguinte. Se só a principal avançou, traga-a como na seção 3 e peça novo teste (regra 1). Sem conflito, ele é o próximo teste da mesma rodada. Com conflito, resolvê-lo é correção e conta como rodada. Com o novo APROVADO, volte ao item 1.
-4. Repita a comparação da principal imediatamente antes do comando, porque `--match-head-commit` só protege a branch do PR. Com GitHub, `gh pr merge <n> --match-head-commit <atual>`, com o método que o repositório aceita (`--merge`, `--squash` ou `--rebase`). Se o PR mudou, o comando falha: volte ao item 2. Sem GitHub, com a regra 6 antes de cada comando a seguir, vá à pasta em que `<destino>` já está aberta (`git worktree list`) ou, se não houver, `git switch <destino>`. Se ela tem mudanças pendentes da pessoa em arquivos do Git (`git status --porcelain -uno`), pare e avise. Confira que `git rev-parse <destino>` é a principal testada (só atrás dela, avance com `git merge --ff-only <principal>`; outro caso, pare). Depois, `git merge --no-ff <atual>`.
-5. Confirme depois: com GitHub, `gh pr view <n> --json state` mostra `MERGED`; sem GitHub, `git merge-base --is-ancestor <atual> <destino>` sai com 0. Atualize a referência e rode `git log --first-parent --oneline <principal testada>..<principal>` (sem GitHub, `..<destino>`). Deve aparecer só o commit do merge (no `--rebase`, só os commits do PR). Outra linha é um commit que entrou perto do merge: conte à pessoa o que mudou e peça um teste independente da principal como ficou. Se reprovar, a correção é uma entrega nova. Com remoto sem GitHub, enviar `<destino>` é envio externo: só com o sim da pessoa, que pode vir na pergunta do merge, e sem forçar. Recusado, pare e explique.
+Registre PR e commit aprovado no handoff da branch antes de integrar. Exija APROVADO vigente e volta do PR e do [resumo de entrega](../templates/full/DELIVERY.md) executável agora. Sem volta, pare e explique.
 
-O número do PR e o commit aprovado ficam no handoff, dentro da branch, antes do merge. Não escreva na principal depois dele. Não ligue merge automático nem use `--admin`. Se a principal já exige fila (`gh api graphql -F owner=<dono> -F name=<repo> -F n=<n> -f query='query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){isMergeQueueEnabled}}}'` traz `true`), não junte: pare e explique que a fila pode juntar uma combinação que ninguém testou. Se a consulta falhar, isso não prova que não há fila: não junte sem confirmar.
+### Autorização GP-13
+
+- `perguntar` ou valor ausente/inválido → mostre o resumo com PR e destino e pergunte “Posso fazer o merge?”. Divida a entrega se não couber em linguagem simples.
+- `juntar_sozinho` → registre parecer e estado no handoff, confira e integre. Mostre depois o mesmo resumo dizendo que já entrou.
+- **Sempre pergunte** se juntar publica para clientes ou custa dinheiro, ou se a entrega apaga, move ou substitui algo da pessoa ou mexe com senha, login, permissão ou segurança. Explique o efeito junto da pergunta. O sim cobre ambos.
+
+### Antes de juntar, inclusive com `juntar_sozinho`
+
+1. Confira destino, efeitos, ausência de conflito e proteções. Não contorne regras nem use `--admin` ou merge automático. No GitHub, confirme ausência de fila. Se houver fila ou dúvida, pare e explique que ela pode juntar combinação não testada. Consulta (falha não descarta fila):
+   ```text
+   gh api graphql -F owner=<dono> -F name=<repo> -F n=<n> -f query='query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){isMergeQueueEnabled}}}'
+   ```
+2. Compare `git diff --stat <aprovado> <atual>` e `git diff <aprovado> <atual>`. Só aceite parecer, estado e pendências desse parecer em handoff, `00_INDEX.md`, `TASKS/INDEX.md` e `PENDENCIAS_FUTURAS.md`. Outra mudança, inclusive critério ou decisão, exige teste na próxima rodada.
+3. Atualize e compare `git rev-parse <principal>` com a principal do parecer. Avançou → traga-a pela seção 3 e teste de novo. Sem conflito, próximo k da mesma rodada. Com conflito, correção na próxima rodada. Novo APROVADO volta à autorização.
+4. **Exija todas as verificações obrigatórias e a [suíte prevista em GF-04](guardrails-e-decisoes.md) verdes no topo atual**, mesmo após commit só de memória.
+   - GitHub → confira execução do PR para esse topo, inclusive teste opcional. Sem GitHub → rode o comando completo nesse commit antes de cada merge, mesmo se já rodou.
+   - Vermelho bloqueia até corrigir e passar. Pendente → aguarde. Ausente, pulado, cancelado, desatualizado ou sem prova → resolva e rode. Nunca junte nesses estados. Automação e parecer são ambos necessários quando a suíte se aplica.
+5. Reconfira a principal imediatamente antes do comando. Mudou → item 3.
+
+### Integre e confirme
+
+- GitHub → `gh pr merge <n> --match-head-commit <atual>` com `--merge`, `--squash` ou `--rebase` aceito. Se o topo mudou, volte às conferências. Confirme `MERGED` com `gh pr view <n> --json state`.
+- Local → aplique seção 2 a cada troca. Use a pasta do destino (`git worktree list`) ou `git switch <destino>`. Se `git status --porcelain -uno` indicar mudanças, pare e avise.
+- Exija `git rev-parse <destino>` igual à principal testada. Se só atrás, `git merge --ff-only <principal>`. Outro caso, pare. Reconfira a principal testada e o destino após a troca. Faça `git merge --no-ff <atual>` e confirme saída 0 de `git merge-base --is-ancestor <atual> <destino>`.
+- Atualize a referência e rode `git log --first-parent --oneline <principal testada>..<principal>` (local, `..<destino>`). Espere só o merge ou, em rebase, commits do PR. Linha extra → explique a mudança e peça teste independente da principal atual. Reprovação abre nova entrega.
+- Não escreva na principal após integrar. Com remoto sem GitHub, envie o destino só com sim explícito, que pode vir na pergunta do merge. Se recusado, pare e explique.
 
 ## 6. Limite de rodadas (GF-09)
 
-Uma rodada é uma versão construída ou corrigida mais o teste independente dela. A rodada 1 é A e B. Não zere a contagem por achado, agente, chat ou commit. Não gastam rodada: esperar resposta ou teste remoto (`PAUSED`), INCOMPLETO e novo teste só por avanço da principal sem conflito.
+Rodada = versão construída ou corrigida + teste independente. A e B são a primeira. Não zere por achado, agente, conversa ou commit.
+Espera por resposta ou teste remoto (`PAUSED`), INCOMPLETO e avanço da principal sem conflito não gastam rodada.
+Erro repetido no parecer segue o ciclo com par novo até o limite.
 
-- Erro repetido não encerra o ciclo antes do limite, porque o agente novo é a hipótese nova.
-- Se quem constrói ou corrige não faz a própria prova passar, não houve teste nem commit (regra 1): isso não vira REPROVADO nem gasta rodada. Um agente novo continua na mesma pasta, pela frase da regra 2, mesmo com worktree ou auxiliar, sem trocar de branch, limpar ou guardar as mudanças em outro lugar. Se o segundo também falhar, marque `BLOCKED`, explique que a tentativa está só nos arquivos daquela pasta, sem commit, não apague nada e dê opções, como no limite.
-- Acabou o limite sem aprovação: marque `BLOCKED`, [registre o bloqueio](../templates/core/BLOQUEIO.md) e explique em português simples o que falhou, o que foi tentado e o que está preservado (branch, PR aberto, nada revertido). Ofereça opções, como mais rodadas, reduzir o pedido ou pausar. Nunca peça rodadas extras antes disso. Sem merge.
+- Prova própria falhou, inclusive em pausa ou merge da principal → sem commit, teste independente, reprovação ou gasto de rodada. Registre tentativas e arquivos no handoff. Novo agente continua na mesma pasta e branch, inclusive worktree ou auxiliar, sem limpar ou guardar mudanças em outro lugar. Passe a frase da seção 7. Segunda falha → bloqueie.
+- Limite esgotado sem aprovação → bloqueie. Só agora ofereça rodadas extras.
+- Bloqueio → `BLOCKED`, sem merge, reset ou exclusão. Use o [molde](../templates/core/BLOQUEIO.md) em `.memory/BLOQUEIO_<UNIDADE>.md` (FULL em `.memory/TASKS/`). Explique falha, tentativas, branch, PR aberto e arquivos preservados, inclusive tentativa sem commit. Ofereça reduzir o pedido ou pausar.
 
 ## 7. Sem auxiliares
 
-Com `GP-02 = nao`, ou se a ferramenta não abrir outra sessão, cada papel roda numa conversa nova, sem histórico, aberta pela pessoa na pasta da entrega (a worktree, se houver) com a frase da regra 2. O `/start` aciona a skill mesmo antes de a principal ter `.memory/`. A conversa nova faz o papel inteiro a partir do PR e do parecer vigente ou, se a construção parou, dos arquivos sem commit e do tentado no handoff. Se há mudanças sem commit, faz antes a pergunta de proteção da [retomada](modos-entrada.md). Quem corrige anota no handoff a rodada e o commit novo e segue a regra 1. Enquanto isso, use `PAUSED`. Quando a pessoa voltar, leia o PR, o handoff ou os arquivos de parecer, registre os pareceres locais (seção 4) e siga o ciclo. Sem nenhuma sessão independente possível, `BLOCKED`.
+GP-02 `nao` ou ferramenta sem delegação → `PAUSED`. Peça uma conversa limpa por papel na pasta da entrega (worktree, se houver). Sem sessão independente possível → `BLOCKED`.
+
+- Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal.
+- Siga a [proteção de retomada](modos-entrada.md) e execute o papel inteiro pelo PR e parecer vigente ou pelos arquivos e tentativas sem commit. Quem corrige registra no handoff rodada e novo commit e segue a seção 3.
+- Na volta, leia PR, handoff e pareceres locais, registre pela seção 4 e continue.
 
 ## 8. Retomada e proteção da principal
 
-Ao retomar, confira no Git e no PR a branch, a versão, o parecer vigente e o saldo de rodadas. Com GitHub, commit que falta no remoto após `git fetch` só é enviado se o handoff registra que ele passou na prova (regra 1). Se não registra, ou se é uma pausa antiga sem prova, não envie: pare e explique. PR fechado sem merge não libera a próxima entrega. Não repita envio nem merge.
+Confira branch, versão, parecer e saldo no Git e PR. Após `git fetch` só envie commit ausente se o handoff comprovar a prova própria. Sem registro, inclusive pausa antiga, pare e explique. PR fechado sem merge não libera nova entrega. Não repita envio ou merge.
 
-Não exija token manual, segunda conta nem configuração. Em repositório público, ofereça uma vez, na conversa inicial, a regra que obriga PR na principal com 0 aprovações. Lá ela é gratuita e só entra com o sim da pessoa. Não ofereça onde o plano não inclui o recurso e nunca sugira tornar um projeto público para ganhá-lo.
+Não exija token manual, segunda conta ou configuração. Só em projeto público com recurso gratuito, ofereça uma vez no resumo inicial exigir PR na principal com zero aprovações. Ative só com sim específico. Nunca sugira tornar público para isso.
 
-## 9. Desfazer uma mudança que já entrou
+## 9. Desfazer
 
-É uma entrega nova, com o mesmo ciclo. Se o PR ainda está aberto, nada entrou: ofereça só fechá-lo, sem apagar a branch.
+PR ainda aberto → ofereça só fechar sem apagar a branch. Mudança integrada → nova entrega pelo mesmo ciclo.
 
 1. Ache a mudança no handoff, no PR e no `git log --first-parent` e diga em linguagem simples o que volta. O pedido já vale como ok. Mas pare, explique e espere se houver dúvida sobre qual é, se outra mudança depende dela ou se algo não volta com o código, como dado gravado, mensagem enviada ou publicação.
-2. Na branch nova, com a regra 6 (primeira lista: `git -c core.quotepath=true diff --name-only --no-renames <commit>^1 <commit>`), rode `git revert --no-commit -m 1 <commit>`. No squash, sem `-m 1`. No rebase, um por commit, do mais novo ao mais antigo.
+2. Na branch nova, com a seção 2 (primeira lista: `git -c core.quotepath=true diff --name-only --no-renames <commit>^1 <commit>`), rode `git revert --no-commit -m 1 <commit>`. No squash, sem `-m 1`. No rebase, um por commit, do mais novo ao mais antigo.
 3. Preserve a memória, mesmo com conflito: `git restore --source=HEAD --staged --worktree -- .memory` (e `AGENTS.md`, `CLAUDE.md` e `.gitignore`, se vieram naquela entrega). Registre a volta em `DECISIONS.md`.
 4. Prove que a mudança saiu e que o resto funciona, e siga o ciclo. Nunca use `git reset` nem push forçado na principal.

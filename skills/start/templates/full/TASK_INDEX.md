@@ -1,7 +1,8 @@
-# ÍNDICE DE UNIDADES E PENDÊNCIAS — [NOME DO PROJETO]
+# ÍNDICE DE UNIDADES E PENDÊNCIAS — [Projeto]
 
-> propósito: fila única de execução das unidades do trilho FULL (sobrescrever estado a cada fechamento)
-> ler quando: início e fechamento de todo chat no trilho FULL
+> propósito: fila única do FULL
+> ler quando: abrir e fechar chat
+> atualizar quando: fechar unidade
 > atualizado_em: YYYY-MM-DD
 
 ## Unidades de Trabalho (`TASKS/INDEX.md`)
@@ -12,7 +13,7 @@
 | `PRD-001` | Requisitos da primeira entrega | `READY` | — | — |
 
 ## Próxima Unidade
-- **ID:** `PRD-001`
+- ID: `PRD-001`
 
 ---
 <!-- Para `.memory/TASKS/PENDENCIAS_FUTURAS.md` e `.memory/CHANGELOG.md`, crie arquivos simples append-only:
