@@ -99,7 +99,8 @@ COMBINADOS ("sim" aceita as sugestões):
 - GF-10 [Delegação](references/contrato-subagente.md) só em profundidade 1. Auxiliar não pode delegar, falar com a pessoa, decidir escopo ou arquitetura ou fazer commit.
 - GF-11 Só após prova própria verde, faça um commit atômico por unidade conforme GP-05. Adicione caminhos explícitos só da unidade e memória. Use `<tipo>(<escopo>): <descrição> [<unidade>]`. Correção em novo commit no mesmo PR, sem zerar rodadas.
 - GF-12 Use o [bloco](templates/core/AGENTS_BLOCK.md) entre marcadores em `AGENTS.md` (<12.000 caracteres) e só `@AGENTS.md` em `CLAUDE.md`. Mostre a fusão antes de tocar em regras próprias.
-- GF-13 Antes de integrar ou desfazer, leia as seções 5 ou 9 do [ciclo](references/revisao-e-integracao.md). Exija versão e principal testadas, parecer aprovado registrado na branch, verificações verdes, volta viável e GP-13 para o merge.
+- GF-13 Antes de integrar ou desfazer, leia as seções 5 ou 9 do [ciclo](references/revisao-e-integracao.md). Exija versão e principal testadas, parecer aprovado na branch, verificações verdes, volta viável e GP-13 para o merge.
+  - Parecer local → anexe o arquivo inteiro ao handoff por comando, sem reescrever. Marque DONE no índice e no handoff. Antes do merge, compare o texto original com o gravado no commit. Resumo ou link não basta.
 - GF-14 Mesmo em uma linha, outro agente em sessão limpa testa de verdade numa cópia descartável e escreve parecer. Sem histórico de construção, só PR ou branch, critérios e provas. Prefira outro fabricante autorizado. Mesmo modelo exige declarar teste mais fraco. Nunca envie dados a provedor sem permissão. Sem testador, pare.
 
 Abra só a referência do passo atual e o molde necessário em `templates/lite/`, `templates/core/` ou `templates/full/`.

@@ -77,9 +77,9 @@ Exija APROVADO vigente. Sem volta viável como descrita no PR e no [resumo de en
 
 **Antes de integrar, ainda na branch da entrega**
 
-1. Grave no handoff o PR ou entrega local, commit aprovado e parecer da seção 4. Sem comentário no PR, copie o parecer inteiro, sem resumir.
+1. Grave no handoff a entrega, o commit aprovado e o link do parecer no PR ou o parecer local conforme GF-13.
 2. Marque a unidade local DONE no índice e handoff. Para a integração, indique “confirmar no Git”. Não antecipe o resultado do merge.
-3. Faça commit só dos registros. Confira com `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Se a unidade ainda estiver PAUSED ou o parecer faltar ou divergir, corrija antes de juntar.
+3. Faça commit só dos registros. Confira com `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Exija DONE nos dois e, para parecer local, confirme por comparação literal que o texto integral está no segundo. Se falhar, corrija antes de juntar.
 
 Se a suíte já falhou, não peça autorização. Resolva antes e aplique as conferências abaixo.
 
