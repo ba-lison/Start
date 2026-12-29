@@ -73,14 +73,14 @@ Uma pendência por achado em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.m
 
 ## 5. Merge (GF-13)
 
-Registre PR e commit aprovado no handoff da branch antes de integrar. Exija APROVADO vigente. O procedimento de volta descrito no PR e no [resumo de entrega](../templates/full/DELIVERY.md) precisa funcionar agora. Sem volta, pare e explique.
+Exija APROVADO vigente. **Sem registro na branch, não integre.** Antes de trocar de pasta ou branch, grave no handoff o estado, PR ou entrega local, commit aprovado e parecer da seção 4. Atualize o índice. Faça commit desses registros e confira o conteúdo no Git. Parecer só no rascunho ou estado PAUSED não basta. O procedimento de volta descrito no PR e no [resumo de entrega](../templates/full/DELIVERY.md) precisa funcionar agora. Sem volta, pare e explique.
 
 Se a suíte já falhou, não peça autorização. Resolva antes e aplique as conferências abaixo.
 
 ### Autorização GP-13
 
 - `perguntar` ou valor ausente/inválido → mostre o resumo com PR e destino e pergunte “Posso fazer o merge?”. Divida a entrega se não couber em linguagem simples.
-- `juntar_sozinho` → registre parecer e estado no handoff, confira e integre. Mostre depois o mesmo resumo dizendo que já entrou.
+- `juntar_sozinho` → confira e integre sem perguntar. Mostre depois o mesmo resumo dizendo que já entrou.
 - **Sempre pergunte** se juntar publica para clientes ou custa dinheiro, ou se a entrega apaga, move ou substitui algo da pessoa ou mexe com senha, login, permissão ou segurança. Explique o efeito junto da pergunta. O sim cobre ambos.
 
 ### Antes de juntar, inclusive com `juntar_sozinho`
