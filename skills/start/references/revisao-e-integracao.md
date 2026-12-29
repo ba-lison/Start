@@ -35,7 +35,7 @@ Confira todos os commits, inclusive memória, e os efeitos combinados. Rode 1 e 
 
 ## 3. Ciclo da entrega
 
-1. Antes de editar até a memória, crie a branch da entrega da principal atualizada (GP-07, seção 2). Sem commits, inicie a principal com commit vazio. Se faltar no remoto, peça autorização para enviá-la.
+1. Antes de editar até a memória, crie a branch da entrega da principal atualizada (GP-07, seção 2). Sem commits, inicie a principal com commit vazio. Com remoto sem principal, peça autorização para enviá-la.
 2. A confere a automação aplicável no diff ou nos arquivos existentes e executa [GF-04](guardrails-e-decisoes.md) e GF-11. No GitHub, envie a branch após cada commit (seção 2, GP-06, GF-07). Sem acesso a envio ou PR, pare e explique.
 3. Abra o PR pronto para teste independente, no FULL após os [fechamentos](fases-full.md). Explique mudança, como testar, riscos e volta. Registre branch, base e PR no handoff.
 4. Antes de chamar B ou D, atualize a principal. Se faltar na branch, A, C ou coordenador traz com `git merge --no-ff --no-commit <principal>` (seção 2). Se `git rev-parse -q --verify MERGE_HEAD` responder, continue o merge pendente. Resolva conflitos, prove e siga GF-11 e o item 2.
@@ -100,7 +100,8 @@ Se a suíte já falhou, não peça autorização. Resolva antes e aplique as con
 
 - GitHub → `gh pr merge <n> --match-head-commit <atual>` com `--merge`, `--squash` ou `--rebase` aceito. Se o topo mudou, volte às conferências. Confirme `MERGED` com `gh pr view <n> --json state`.
 - Local → aplique seção 2 a cada troca. Use a pasta do destino (`git worktree list`) ou `git switch <destino>`. Se `git status --porcelain -uno` indicar mudanças, pare e avise.
-- Exija `git rev-parse <destino>` igual à principal testada. Se só atrás, `git merge --ff-only <principal>`. Outro caso, pare. Reconfira a principal testada e o destino após a troca. Faça `git merge --no-ff <atual>` e confirme saída 0 de `git merge-base --is-ancestor <atual> <destino>`.
+- Local → compare `git rev-parse <destino>` à principal testada. Se só atrás, atualize com `git merge --ff-only <principal>`. Se divergir, pare.
+- **Integre a entrega local com `git merge --no-ff <atual>`**, nunca com `--ff-only`. Antes, reconfira destino e principal testada. Depois, exija saída 0 de `git merge-base --is-ancestor <atual> <destino>`.
 - Atualize a referência e rode `git log --first-parent --oneline <principal testada>..<principal>` (local, `..<destino>`). Espere só o merge ou, em rebase, commits do PR. Linha extra → explique a mudança e peça teste independente da principal atual. Reprovação abre nova entrega.
 - Não escreva na principal após integrar. Com remoto sem GitHub, envie o destino só com sim explícito, que pode vir na pergunta do merge. Se recusado, pare e explique.
 
@@ -133,6 +134,6 @@ Não exija token manual, segunda conta ou configuração. Só em projeto públic
 PR ainda aberto → ofereça só fechar sem apagar a branch. Mudança integrada → nova entrega pelo mesmo ciclo.
 
 1. Ache a mudança no handoff, no PR e no `git log --first-parent` e diga em linguagem simples o que volta. O pedido já vale como ok. Mas pare, explique e espere se houver dúvida sobre qual é, se outra mudança depende dela ou se algo não volta com o código, como dado gravado, mensagem enviada ou publicação.
-2. Na branch nova, com a seção 2 (primeira lista: `git -c core.quotepath=true diff --name-only --no-renames <commit>^1 <commit>`), rode `git revert --no-commit -m 1 <commit>`. No squash, sem `-m 1`. No rebase, um por commit, do mais novo ao mais antigo.
+2. Na branch nova, com a seção 2 (primeira lista: `git -c core.quotepath=true diff --name-only --no-renames <commit>^1 <commit>`), rode `git revert --no-commit -m 1 <commit>`. No squash, sem `-m 1`. No rebase, reverta um por vez do mais novo ao mais antigo, sem `-m 1` em commit simples.
 3. Preserve a memória, mesmo com conflito: `git restore --source=HEAD --staged --worktree -- .memory` (e `AGENTS.md`, `CLAUDE.md` e `.gitignore`, se vieram naquela entrega). Registre a volta em `DECISIONS.md`.
 4. Prove que a mudança saiu e que o resto funciona, e siga o ciclo. Nunca use `git reset` nem push forçado na principal.

@@ -53,6 +53,6 @@ Confira os três arquivos e a ponte em disco. Execute a entrega no mesmo chat pe
 
 ## Fechamento e pausa
 
-- Siga GF-04, GF-11 e o ciclo. Atualize decisões, índice e handoff. No FULL atualize índice de tarefas e, se visível, CHANGELOG. Preserve contadores, pendências e rascunhos.
+- Siga GF-04, GF-11 e o ciclo. Atualize decisões, índice e handoff. No FULL atualize índice de tarefas e, para mudança visível, CHANGELOG. Preserve contadores, pendências e rascunhos.
 - No FULL avise e siga na mesma conversa. Ao pausar ou terminar entregue resumo curto, hash HEAD e bloco de continuidade.
 - Compactação ou GP-10 durante a tarefa → avise e grave PAUSED, passo exato, rodadas e prova no handoff. Prova verde → `wip(<escopo>): pausa segura [UNIDADE]` conforme GP-05. Senão registre arquivos sem commit. Pare.

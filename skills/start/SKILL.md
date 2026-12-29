@@ -62,15 +62,15 @@ Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGE
 
 **Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. “Sim” após o resumo com ajuste de um combinado aprova o trabalho e registra a escolha (exemplo, a pessoa abre as conversas → GP-02 nao). Se mudar o que será feito, reapresente e aguarde. Até lá, nada de branch, arquivo, SDD, plano ou código.
 
-- Após o ok, registre na branch as respostas 1–4 em GP-04, GP-02, GP-13 e GP-12, respectivamente. Consulte [parâmetros e decisões](references/guardrails-e-decisoes.md).
-- Ao preparar o resumo para repositório público, ofereça a proteção opcional (seção 8 do ciclo). Avise efeitos comuns, como prévias. Custo possível ou publicação para clientes exigem sim específico antes do efeito.
+- Após o ok, grave 1–4 na branch em GP-04, GP-02, GP-13 e GP-12, nessa ordem.
+- No resumo, avise efeitos como prévias. Em público ofereça proteção opcional (ciclo, seção 8). Custo possível ou publicação para clientes exige sim específico antes do efeito.
 
 ## Após o ok
 
 1. Leia o [modo](references/modos-entrada.md) e o [ciclo](references/revisao-e-integracao.md). Sem Git, inicialize. Crie a branch antes de editar qualquer arquivo, mesmo para uma linha.
 2. Confira em disco os moldes preenchidos e a ponte GF-12. Não abrevie o bloco nem omita parâmetros. LITE exige índice, decisões, handoff, AGENTS.md e CLAUDE.md.
 3. No FULL siga as [fases](references/fases-full.md). Confira o commit de ONBOARDING, grave o PRD aprovado e faça o commit de PRD-001. Escreva o SDD e peça a conferência. Só avance com SDD aprovado.
-4. Antes do commit de código, prove GF-04. Para cálculo, regra, dados ou código em crescimento, confira em disco:
+4. Antes do commit confira memória e ponte no Git. Para código, prove GF-04. Para cálculo, regra, dados ou código em crescimento, confira em disco:
    - Testes do projeto e comando único executado com sucesso.
    - Com GitHub, fluxo do GitHub Actions em `.github/workflows/` que roda a suíte em `pull_request`. Se faltar, crie na branch. Sem isso a entrega não está pronta para repasse.
 5. Repasse pelo ciclo. Nunca simule um parecer nem registre APROVADO por conta própria.
@@ -89,7 +89,7 @@ Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGE
 - GF-10 [Delegação](references/contrato-subagente.md) só em profundidade 1. Auxiliar não pode delegar, falar com a pessoa, decidir escopo ou arquitetura ou fazer commit.
 - GF-11 Só após prova própria verde, faça um commit atômico por unidade conforme GP-05. Adicione caminhos explícitos só da unidade e memória. Use `<tipo>(<escopo>): <descrição> [<unidade>]`. Correção em novo commit no mesmo PR, sem zerar rodadas.
 - GF-12 Use o [bloco](templates/core/AGENTS_BLOCK.md) entre marcadores em `AGENTS.md` (<12.000 caracteres) e só `@AGENTS.md` em `CLAUDE.md`. Mostre a fusão antes de tocar em regras próprias.
-- GF-13 Só integre pela seção 5 do ciclo com versão e principal testadas, parecer aprovado, verificações verdes, volta viável e GP-13.
+- GF-13 Antes de integrar ou desfazer, leia as seções 5 ou 9 do [ciclo](references/revisao-e-integracao.md). Exija versão e principal testadas, parecer aprovado, verificações verdes, volta viável e GP-13 para o merge.
 - GF-14 Mesmo em uma linha, outro agente em sessão limpa testa de verdade numa cópia descartável e escreve parecer. Sem histórico de construção, só PR ou branch, critérios e provas. Prefira outro fabricante autorizado. Mesmo modelo exige declarar teste mais fraco. Nunca envie dados a provedor sem permissão. Sem testador, pare.
 
 Abra só a referência do passo atual e o molde necessário em `templates/lite/`, `templates/core/` ou `templates/full/`.
