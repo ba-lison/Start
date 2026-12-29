@@ -40,7 +40,7 @@ Recomende o menor trilho que cubra o risco.
 
 1. [Entreviste](references/entrevista.md) só sobre o que falta, sempre com sugestão. LITE claro, como troca de título com texto exato, vai direto ao resumo mesmo em CONTINUAR. Não peça confirmação antes do resumo.
 2. Sem perguntas abertas, leia [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, preveja testes automáticos. Explique o efeito em uma frase.
-3. Escolha o formato abaixo. Preserve a ordem. Omita combinados já gravados e trechos de GitHub quando local.
+3. Escolha o formato abaixo. Preserve a ordem. Omita instruções entre colchetes e trechos de GitHub quando local.
 
 **FULL** → abra o [molde do PRD](templates/full/PRD.md). A mensagem começa pelo PRD inteiro em português simples, seção por seção. Resumo sozinho não vale. Abaixo do PRD inclua o bloco a seguir sem VOU FAZER.
 
@@ -52,6 +52,7 @@ ENVIO: [o que vai, para onde, se é público e se dispara algo fora daqui | nada
 CAMINHO: [LITE | FULL] ([motivo em 1 frase])
 [Só LITE] VOU FAZER: [resultado, como vou testar e o que fica de fora, em linguagem comum]
 COMO FUNCIONA: trabalho numa cópia separada da versão principal. Outro agente testa de verdade e escreve o parecer. Se reprovar, um agente novo corrige e outro testa de novo. [com GitHub: Tudo fica num PR, a página do GitHub onde a mudança espera. Você não precisa abrir nem aprovar nada lá.]
+[Só perguntas ainda sem resposta. Em 5.1 sem GP-13, mostre apenas a 3. Se já estiver tudo gravado, omita esta seção.]
 COMBINADOS ("sim" aceita as sugestões):
 1. Quantas rodadas de teste cabem? Sugiro 3. Pode ser qualquer número inteiro a partir de 1.
 2. Posso abrir os outros agentes sozinho? Sugiro sim (usa mais do seu plano). Se não, te passo frases curtas para colar em conversas novas.
@@ -69,11 +70,11 @@ Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGE
 
 1. Leia o [modo](references/modos-entrada.md) e o [ciclo](references/revisao-e-integracao.md). Sem Git, inicialize. Crie a branch antes de editar qualquer arquivo, mesmo para uma linha.
 2. Confira em disco os moldes preenchidos e a ponte GF-12. Não abrevie o bloco nem omita parâmetros. LITE exige índice, decisões, handoff, AGENTS.md e CLAUDE.md.
-3. No FULL siga as [fases](references/fases-full.md). Confira o commit de ONBOARDING, grave o PRD aprovado e faça o commit de PRD-001. Escreva o SDD e peça a conferência. Só avance com SDD aprovado.
-4. Antes do commit confira memória e ponte no Git. Para código, prove GF-04. Para cálculo, regra, dados ou código em crescimento, confira em disco:
+3. No FULL siga as [fases](references/fases-full.md). NOVO ou ADOTAR → commits de ONBOARDING e PRD-001. CONTINUAR → retome a unidade prevista. Pedido fora do PRD exige novo PRD aprovado com o próximo ID livre. Para cada PRD novo, escreva o SDD e aguarde conferência independente antes do plano.
+4. Antes do commit confira memória e ponte no Git. Para código, prove GF-04. Desde a primeira mudança com cálculo, regra, dados ou código que vai crescer, confira em disco o que se aplica.
    - Testes do projeto e comando único executado com sucesso.
    - Com GitHub, fluxo do GitHub Actions em `.github/workflows/` que roda a suíte em `pull_request`. Se faltar, crie na branch. Sem isso a entrega não está pronta para repasse.
-5. Repasse pelo ciclo. Nunca simule um parecer nem registre APROVADO por conta própria.
+5. Repasse pelo ciclo. Nunca simule parecer ou aprove a própria entrega.
 
 ## Regras fixas
 

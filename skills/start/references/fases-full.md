@@ -16,7 +16,7 @@ Deduza o perfil da entrevista. Registre perfil e restrições em PROJECT_CONTEXT
 ## Fase 02 — PRD-xxx
 
 - Cada novo PRD exige entrevista e ok do Passo 2. Documento já aprovado → aponte o caminho e mostre só o que falta. PRD gravado até 5.1 continua válido com seus requisitos.
-- Grave o texto aprovado em `.memory/prd/PRD-xxx.md` com APPROVED, data e DEC. Dúvida posterior de escopo → D-01 e DEC.
+- Para novo PRD use o próximo número livre, sem substituir os anteriores. Grave o texto aprovado em `.memory/prd/PRD-xxx.md` com APPROVED, data e DEC. Dúvida posterior de escopo → D-01 e DEC.
 - Feche PRD-xxx e siga para PLANO-BUILDxxx.
 
 ## Fase 03 — PLANO-BUILDxxx
