@@ -49,7 +49,7 @@ Confira os três arquivos e a ponte em disco. Execute a entrega no mesmo chat pe
 | Unidade combinada | Avise em até cinco linhas unidade, escopo, exclusões e prova. Siga |
 | Pedido novo | Passo 2 só com o que falta. Se mudar a fila, pergunte se entra agora ou como pendência. Fora do PRD no FULL, faça outro PRD. Aguarde ok |
 
-**5.1 e 5.2 continuam sem migração.** PRD gravado vale. Na 5.1 pergunte antes do merge. No próximo pedido novo inclua só o combinado de merge que falta, com “Sugiro sim”. Após o ok atualize GP-13, bloco AGENTS.md e `versao_start: 5.3.0` na branch com DEC. Na 5.2 conserve escolhas.
+**5.1 e 5.2 continuam sem migração.** PRD gravado vale. Na 5.1 pergunte antes do merge. Após o ok no próximo pedido novo atualize GP-13, bloco AGENTS.md e `versao_start: 5.3.0` na branch com DEC. Na 5.2 conserve escolhas.
 
 ## Fechamento e pausa
 

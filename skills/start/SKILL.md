@@ -23,7 +23,8 @@ Respeite as instruções locais. Fale em português simples. Cuide da técnica e
 |---|---|
 | Testar, revisar ou corrigir PR/branch, conferir SDD | CONTINUAR no papel pedido com a memória da branch |
 | Versão exige recursos desconhecidos | Pare sem rebaixar |
-| 5.1, 5.2 ou 5.3 com regras aprovadas e parâmetros válidos | CONTINUAR sem migração |
+| 5.1 com regras aprovadas e parâmetros válidos, mesmo sem GP-13 | CONTINUAR sem migração. No próximo pedido novo, inclua a pergunta 3 com sugestão no resumo |
+| 5.2 ou 5.3 com regras aprovadas e parâmetros válidos | CONTINUAR sem migração. Preserve os combinados |
 | 5.0, v4, `.start/` v3, `docs/PROJECT_GUARDRAILS.md` v2 ou memória incompleta | [MIGRAR](references/migrar.md), mostre diferenças e espere autorização |
 | Produto existente sem memória | ADOTAR, diagnostique antes do resumo |
 | Pasta sem código próprio | NOVO |
@@ -37,7 +38,7 @@ Recomende o menor trilho que cubra o risco.
 
 ## Passo 2 — Todo pedido novo
 
-1. [Entreviste](references/entrevista.md) só sobre o que falta, sempre com sugestão. LITE claro vai direto ao resumo.
+1. [Entreviste](references/entrevista.md) só sobre o que falta, sempre com sugestão. LITE claro, como troca de título com texto exato, vai direto ao resumo mesmo em CONTINUAR. Não peça confirmação antes do resumo.
 2. Sem perguntas abertas, leia [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, preveja testes automáticos. Explique o efeito em uma frase.
 3. Escolha o formato abaixo. Preserve a ordem. Omita combinados já gravados e trechos de GitHub quando local.
 
@@ -59,19 +60,19 @@ COMBINADOS ("sim" aceita as sugestões):
 Com o seu ok, crio a cópia, anoto nela o que combinamos (pasta `.memory/`, `AGENTS.md` e `CLAUDE.md`), mudo só o combinado e salvo cada etapa. [com GitHub: Envio a cópia para lá, abro o PR e comento e corrijo nele.] Está certo? Posso começar?
 ```
 
-**Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. “Sim, mas eu abro as outras conversas” após o resumo aprova e define GP-02 nao. Escolher entre os quatro combinados não exige novo ok. Se mudar o que será feito, reapresente e aguarde. Até lá, nada de branch, arquivo, SDD, plano ou código.
+**Pare aqui.** Só vale o ok dado **depois** desta mensagem. Responder à entrevista, dizer “pode seguir” antes do resumo ou ficar em silêncio não aprova. “Sim” após o resumo com ajuste de um combinado aprova o trabalho e registra a escolha (exemplo, a pessoa abre as conversas → GP-02 nao). Se mudar o que será feito, reapresente e aguarde. Até lá, nada de branch, arquivo, SDD, plano ou código.
 
 - Após o ok, registre na branch as respostas 1–4 em GP-04, GP-02, GP-13 e GP-12, respectivamente. Consulte [parâmetros e decisões](references/guardrails-e-decisoes.md).
 - Ao preparar o resumo para repositório público, ofereça a proteção opcional (seção 8 do ciclo). Avise efeitos comuns, como prévias. Custo possível ou publicação para clientes exigem sim específico antes do efeito.
 
 ## Após o ok
 
-1. Abra a branch pelo [ciclo](references/revisao-e-integracao.md). Siga o [modo](references/modos-entrada.md) antes do produto, mesmo para uma linha. Sem Git, inicialize primeiro.
+1. Leia o [modo](references/modos-entrada.md) e o [ciclo](references/revisao-e-integracao.md). Sem Git, inicialize. Crie a branch antes de editar qualquer arquivo, mesmo para uma linha.
 2. Confira em disco os moldes preenchidos e a ponte GF-12. Não abrevie o bloco nem omita parâmetros. LITE exige índice, decisões, handoff, AGENTS.md e CLAUDE.md.
 3. No FULL siga as [fases](references/fases-full.md). Confira o commit de ONBOARDING, grave o PRD aprovado e faça o commit de PRD-001. Escreva o SDD e peça a conferência. Só avance com SDD aprovado.
 4. Antes do commit de código, prove GF-04. Para cálculo, regra, dados ou código em crescimento, confira em disco:
    - Testes do projeto e comando único executado com sucesso.
-   - Com GitHub, arquivo em `.github/workflows/` que roda a suíte em `pull_request`. Se faltar, crie na branch. Sem isso a entrega não está pronta para repasse.
+   - Com GitHub, fluxo do GitHub Actions em `.github/workflows/` que roda a suíte em `pull_request`. Se faltar, crie na branch. Sem isso a entrega não está pronta para repasse.
 5. Repasse pelo ciclo. Nunca simule um parecer nem registre APROVADO por conta própria.
 
 ## Regras fixas
