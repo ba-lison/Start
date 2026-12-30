@@ -44,12 +44,12 @@ Confira efeitos e todos os commits, inclusive memória. Rode 1 e 2, resolva aler
 Confira `gh pr view <n> --comments` ou handoff e pareceres locais. Preserve cada `Rodada n/<GP-04> · teste k` uma vez. Use k livre a partir de 1 por rodada. Vale o último da versão atual.
 
 - No PR basta comentário, mesmo com conta única. O coordenador publica o original do auxiliar. Sem auxiliares, quem testou publica.
-- Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador **concatena o arquivo ao handoff por comando**, do título à última linha. Não redigite nem versione o rascunho. Com suíte vermelha mantenha local até passar.
+- Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador **anexa por comando ao handoff, do título à última linha**. Não redigite nem versione o rascunho. Com suíte vermelha mantenha local até passar.
 
 ### Decida pelo resultado
 
 - APROVADO → seção 5.
-- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, na rodada n+1, C corrige na mesma branch e PR e D testa.
+- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, C corrige na mesma branch e PR. Compare o parecer local com o texto em `git show HEAD:<handoff>` no commit da correção. D testa na rodada n+1.
 - INCOMPLETO → corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique.
 
 ### O que reprova

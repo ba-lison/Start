@@ -12,7 +12,7 @@ Respeite instruções locais. Mostre a prova em português simples. A pessoa nã
 
 ## Passo 0 — Só leitura
 
-**Pedido novo, mesmo com “continue” → só converse até o ok. No FULL, sem PRD mostrado inteiro não há ok.**
+**Pedido novo, mesmo com “continue” → só converse até o ok. No FULL o ok exige PRD inteiro na conversa.**
 
 1. `_contexto/` e `_raw/` juntos na raiz ou `AGENTS.md` de Segundo Cérebro `NAO_INICIALIZADO` → pare sem criar `.memory/`. Explique em duas linhas e pergunte onde trabalhar.
 2. Confira instruções (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `GEMINI.md`), manifestos, testes, `.git`, branch, HEAD, `git status --porcelain` e nomes sensíveis em `git ls-files` (GF-03).
@@ -26,16 +26,16 @@ Respeite instruções locais. Mostre a prova em português simples. A pessoa nã
 
 ### CONTINUAR
 
-Faça a [retomada](references/modos-entrada.md). Priorize a entrega aberta. Só pedido novo exige novo ok.
+Faça a [retomada](references/modos-entrada.md). Priorize a entrega aberta.
 
 | Pedido | Ação |
 |---|---|
-| Pedido novo na 5.1 sem GP-13 | Passo 2 com a pergunta do merge antes do ok |
-| Demais pedidos novos, até trocar título | Passo 2 sem repetir combinados. Espere o ok |
+| Novo na 5.1 sem GP-13 | Passo 2 com a pergunta do merge antes do ok |
+| Outro pedido novo, até um título | Passo 2 sem repetir combinados. Espere o ok |
 | Unidade já combinada | Em até cinco linhas avise unidade, escopo, exclusões e prova. Siga |
 | “Continue” após teste | Coordene pelo comentário ou `.memory/_rascunho/PARECER_*.md`. Siga a seção 4 do [ciclo](references/revisao-e-integracao.md). APROVADO → GF-13. REPROVADO → GF-09 |
 | Testar ou revisar | Só [teste e parecer](references/contrato-subagente.md). Sem GitHub grave o arquivo mesmo se tudo passar. Não integre |
-| Corrigir REPROVADO | Leia parecer e GF-09. Com saldo, corrija e prove na mesma branch. Registre parecer e rodada n+1 no handoff, faça commit e troque o testador |
+| Corrigir REPROVADO | Confira GF-09. Com saldo, corrija e prove na mesma branch. Antes do commit, anexe o parecer local inteiro por comando (seção 4) e anote a rodada n+1. Troque o testador |
 | Falha da prova própria | Seção 6. Mesma rodada, sem parecer |
 | Conferir SDD | Só [conferência](references/fases-full.md) |
 | Desfazer | Seção 9 do ciclo |
@@ -44,15 +44,15 @@ Faça a [retomada](references/modos-entrada.md). Priorize a entrega aberta. Só 
 
 Sem código próprio → NOVO. Com produto → [ADOTAR](references/modos-entrada.md), diagnóstico antes do resumo.
 
-- LITE para texto, script curto ou protótipo de baixo risco. Três arquivos de memória e um PR por entrega.
-- [FULL](references/fases-full.md) para vários módulos (cadastro, cálculos e histórico), entregas dependentes ou perfil STANDARD ou CRITICAL. Por padrão, um PR por Sprint curta e demonstrável.
+- LITE → texto, script curto ou protótipo de baixo risco. Três arquivos de memória, um PR por entrega.
+- [FULL](references/fases-full.md) → vários módulos, entregas dependentes ou perfil STANDARD ou CRITICAL. Padrão de um PR por Sprint curta e demonstrável.
 
 ## Passo 2 — Pedido novo
 
 Mudou a fila? Pergunte se entra agora ou como pendência.
 
-1. LITE claro → resumo direto. FULL sem exemplo ou qualquer pedido com uso incerto → [entreviste](references/entrevista.md) e **pare nas perguntas**. Para cada pergunta, sugira uma resposta. Inclua um exemplo com valores e resultado.
-2. Com as respostas, siga [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, explique o efeito dos testes automáticos.
+1. LITE claro → resumo direto. Uso incerto ou FULL sem exemplo → [entreviste](references/entrevista.md) e **pare nas perguntas**. Para cada pergunta, sugira uma resposta. Inclua um exemplo com valores e resultado.
+2. Siga [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, explique o efeito dos testes automáticos.
 
 ### Resumo obrigatório, mesmo para uma linha
 
@@ -98,7 +98,7 @@ Com o seu ok, crio a cópia, registro nela o combinado (.memory/, AGENTS.md e CL
 - GF-10 [Delegação](references/contrato-subagente.md) só em profundidade 1. Auxiliar não pode delegar, falar com a pessoa, decidir escopo ou arquitetura nem fazer commit.
 - GF-11 Commit atômico por unidade só com prova própria verde (GP-05). Adicione só caminhos explícitos da unidade e memória. Use `<tipo>(<escopo>): <descrição> [<unidade>]`. Correção em novo commit no mesmo PR, sem zerar rodadas.
 - GF-12 Bloco entre marcadores em `AGENTS.md` (<12.000 caracteres). Só `@AGENTS.md` em `CLAUDE.md`. Mostre a fusão antes de tocar em regras próprias.
-- GF-13 Leia a [seção 5](references/revisao-e-integracao.md). Sem GitHub, anexe por comando o parecer inteiro ao handoff. Antes de perguntar ou juntar, faça commit na branch. Confira nele o original e DONE no índice e handoff. Exija versão e principal testadas, verificações verdes, volta viável e GP-13.
+- GF-13 Siga a [seção 5](references/revisao-e-integracao.md). Sem GitHub, anexe por comando o parecer inteiro ao handoff. Antes de perguntar ou juntar, faça commit na branch. Confira nele o original e DONE no índice e handoff. Exija versão e principal testadas, verificações verdes, volta viável e GP-13.
 - GF-14 Até uma linha exige teste real em cópia descartável e parecer de outro agente em sessão limpa. Passe só PR ou branch, critérios e provas. Prefira outro fabricante autorizado. Mesmo modelo → declare teste mais fraco. Sem permissão, não envie dados ao provedor. Sem testador, pare. Nunca aprove a própria entrega.
 
 ## Após o ok do resumo e, no FULL, do PRD inteiro
@@ -126,7 +126,7 @@ Toda entrega → prove e confira o commit com `git ls-tree -r --name-only HEAD`.
 
 Retome a unidade prevista nas [fases FULL](references/fases-full.md). Pedido fora do PRD exige outro aprovado, com o próximo ID livre.
 
-**PRD novo → SDD, sem código de produto.**
+**PRD novo → SDD, sem produto.**
 
 1. NOVO ou ADOTAR → commit só de [ONBOARDING](references/modos-entrada.md), inclusive `PROJECT_GUARDRAILS.md` com GP-01 a GP-13.
 2. Grave o PRD aprovado pela pessoa em commit separado.
