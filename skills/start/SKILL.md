@@ -12,6 +12,8 @@ Respeite as instruções locais. Mostre a prova em português simples, sem exigi
 
 ## Passo 0 — Só leitura
 
+**Pedido novo, mesmo com “continue”? Até o ok após o resumo do Passo 2, nada de branch, arquivo, SDD, plano ou código.**
+
 1. `_contexto/` e `_raw/` juntos na raiz ou `AGENTS.md` de Segundo Cérebro `NAO_INICIALIZADO` → pare. Explique em duas linhas e pergunte em qual subpasta ou repositório trabalhar. Nunca crie `.memory/` nessa raiz.
 2. Confira instruções (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `GEMINI.md`), manifestos, testes, `.git`, branch, HEAD, `git status --porcelain` e nomes sensíveis em `git ls-files` (GF-03).
 3. Com remoto, confira visibilidade (`gh repo view --json visibility`), `.github/workflows/` e deploy por push ou PR. Avise o que não pôde verificar.
@@ -24,16 +26,17 @@ Respeite as instruções locais. Mostre a prova em português simples, sem exigi
 
 ### CONTINUAR
 
-Antes de editar, confira a [retomada](references/modos-entrada.md). Resolva a entrega aberta primeiro. Pedido novo → Passo 2.
+Antes de editar, confira a [retomada](references/modos-entrada.md). Resolva a entrega aberta primeiro.
 
-| Pedido | Ação sem novo ok |
+| Pedido | Próximo passo |
 |---|---|
-| “Continue” após teste | Coordenador → leia `.memory/_rascunho/PARECER_*.md` ou comentário no PR. Não refaça o parecer. Conclua pelo [ciclo](references/revisao-e-integracao.md), seções 4–6 |
-| Testar ou revisar | Execute o [contrato de teste](references/contrato-subagente.md) em cópia descartável. Sem comentário, grave `.memory/_rascunho/PARECER_*.md`. Não corrija nem integre |
-| Corrigir | Leia o parecer local ou no PR. Com saldo, corrija na mesma branch, prove, faça commit e repasse a outro testador. Sem saldo → seção 6 |
+| Pedido novo, até uma troca de título | Passo 2. Preserve os combinados. Mostre o resumo e pare para o ok |
+| Unidade já combinada | Sem novo ok. Em até cinco linhas avise unidade, escopo, exclusões e prova. Siga do ponto registrado |
+| “Continue” após teste | Coordenador → leia `.memory/_rascunho/PARECER_*.md` ou comentário no PR. Conclua pelo [ciclo](references/revisao-e-integracao.md), seções 4–6. APROVADO → confira o commit antes de perguntar ou juntar. REPROVADO → GF-09 |
+| Testar ou revisar | Sem novo ok, teste em cópia descartável pelo [contrato B/D](references/contrato-subagente.md). Só termine após publicar o parecer ou gravar `.memory/_rascunho/PARECER_*.md`. Não corrija nem integre |
+| Corrigir | Sem novo ok, leia o parecer e confira GF-09. Com saldo, corrija na mesma branch, prove, registre rodada n+1 no handoff, faça commit e repasse a outro testador |
 | Conferir SDD | Use só o [contrato do SDD](references/fases-full.md) |
 | Desfazer | Ciclo, seção 9 |
-| Unidade já combinada | Em até cinco linhas avise unidade, escopo, exclusões e prova. Siga do ponto registrado |
 
 ## Passo 1 — NOVO ou ADOTAR
 
@@ -44,12 +47,10 @@ Sem código próprio → NOVO. Com produto → [ADOTAR](references/modos-entrada
 
 ## Passo 2 — Pedido novo, inclusive em CONTINUAR
 
-**Até o ok após o resumo, nada de branch, arquivo, SDD, plano ou código.** Se mudar a fila, pergunte se entra agora ou como pendência.
-
-1. [Entreviste](references/entrevista.md) só sobre lacunas, com sugestão em cada pergunta. LITE claro → resumo direto, sem confirmação prévia.
+1. [Entreviste](references/entrevista.md) sobre o uso do produto, só o que falta, com sugestão por pergunta. Se mudar a fila, pergunte se entra agora ou como pendência. LITE claro → resumo direto. Deixe os quatro combinados para o resumo.
 2. Leia [GF-04](references/guardrails-e-decisoes.md). Para cálculo, regra, dados ou código que vai crescer, explique em uma frase o efeito dos testes automáticos.
-3. FULL → comece pelo [PRD inteiro](templates/full/PRD.md), seção por seção, em português simples. Abaixo inclua o resumo sem VOU FAZER. LITE → só o resumo completo.
-4. Omita colchetes e instruções, e GitHub se local. Avise efeitos como prévias. Em público ofereça proteção opcional (ciclo, seção 8). Custo possível ou publicação para clientes exige sim específico antes do efeito.
+3. **FULL** → abra o [molde do PRD](templates/full/PRD.md). Mostre primeiro o PRD inteiro, seção por seção, em português simples. Resumo sozinho não vale. Abaixo do PRD inclua o bloco de ENCONTREI até “Posso começar?”, sem VOU FAZER. **LITE** → só o bloco completo.
+4. Preserve a ordem. Omita instruções entre colchetes e trechos de GitHub quando local. Avise efeitos como prévias. Em público ofereça proteção opcional (ciclo, seção 8). Custo possível ou publicação para clientes exige sim específico antes do efeito.
 
 ```text
 ENCONTREI: [1–2 linhas com fatos, estado do Git e se há GitHub]
@@ -63,7 +64,7 @@ Com o seu ok, crio a cópia, anoto nela o que combinamos (.memory/, AGENTS.md e 
 
 **CONTINUAR** → pule as quatro perguntas. Só na 5.1 sem GP-13 acrescente “Depois que outro agente aprovar, quer que eu pergunte antes de juntar à versão principal? Sugiro sim.”
 
-**Só NOVO e ADOTAR** → inclua as quatro perguntas (GP-04, 02, 13 e 12).
+**Só NOVO e ADOTAR** → insira no resumo as quatro perguntas (GP-04, 02, 13 e 12).
 
 ```text
 COMBINADOS ("sim" aceita as sugestões):
@@ -78,8 +79,8 @@ COMBINADOS ("sim" aceita as sugestões):
 ## Após o ok
 
 1. Siga o [modo](references/modos-entrada.md) e o ciclo. Abra a branch antes de editar, mesmo para uma linha. Grave as respostas nela.
-2. NOVO ou ADOTAR → confira `.gitignore`, moldes completos e ponte GF-12 em disco e no Git. LITE exige índice, decisões, handoff, AGENTS.md e CLAUDE.md.
-3. FULL → siga as fases. ONBOARDING e PRD-001 no início. Fora do PRD, aprove com a pessoa novo PRD no próximo ID livre. Grave o SDD e espere conferência independente antes do plano.
+2. **NOVO ou ADOTAR, antes do produto** → grave `.gitignore`, moldes completos e ponte GF-12. No LITE confira em disco e no commit `.memory/00_INDEX.md` APPROVED, `DECISIONS.md`, `HANDOFF.md`, `AGENTS.md` e `CLAUDE.md`.
+3. FULL → siga as fases. ONBOARDING e PRD-001 no início. Fora do PRD, peça aprovação de outro PRD com o próximo ID livre. Grave o SDD e espere conferência independente antes do plano.
 4. Desde a primeira mudança aplicável, confira antes do commit e repasse os testes GF-04 e seu comando único verde. Com GitHub, confira em disco o fluxo de testes em `.github/workflows/` para `pull_request`. Se faltar, crie na branch.
 5. Repasse pelo ciclo. Nunca simule parecer ou aprove a própria entrega.
 
@@ -93,7 +94,7 @@ COMBINADOS ("sim" aceita as sugestões):
 - GF-06 A pessoa define escopo. Escolha arquitetura, interfaces e dependências respeitando escolhas explícitas e [decisões humanas](references/guardrails-e-decisoes.md).
 - GF-07 O ok cobre só a entrega combinada, branch, edições, commits, envio da branch, PR, comentários e correções. Nunca force push nem envie direto à principal. Pare antes de gastar, mexer em senha ou segurança, alterar escopo, agir sob GF-02, publicar para clientes (inclusive deploy, tag ou release) ou instalar algo não combinado. Dependência prevista no SDD conferido está combinada. No resto, avise.
 - GF-08 Anote melhorias fora do escopo uma vez na memória. Issue só a pedido.
-- GF-09 Exiba `Rodada n/<GP-04>`. Aplique o limite da seção 6. Pare imediatamente por risco de estrago grave, nova falha de segurança, segredo vazado ou falta de permissão.
+- GF-09 Exiba `Rodada n/<GP-04>`. Reprovou na última rodada (ex. 1/1) → BLOCKED e arquivo de bloqueio (seção 6). Não corrija. Pare imediatamente por risco de estrago grave, nova falha de segurança, segredo vazado ou falta de permissão.
 - GF-10 [Delegação](references/contrato-subagente.md) só em profundidade 1. Proíba ao auxiliar delegar, falar com a pessoa, decidir escopo ou arquitetura e fazer commit.
 - GF-11 Commit atômico por unidade só com prova própria verde (GP-05). Adicione caminhos explícitos da unidade e memória. Use `<tipo>(<escopo>): <descrição> [<unidade>]`. Correção em novo commit no mesmo PR, sem zerar rodadas.
 - GF-12 Use o [bloco](templates/core/AGENTS_BLOCK.md) entre marcadores em `AGENTS.md` (<12.000 caracteres) e só `@AGENTS.md` em `CLAUDE.md`. Mostre a fusão antes de tocar em regras próprias.

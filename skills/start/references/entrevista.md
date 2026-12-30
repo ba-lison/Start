@@ -20,7 +20,7 @@ Responda "sim" para aceitar as sugestões ou diga só o que muda. Exemplo: "2 n�
 - Falta, cancelamento, erro de digitação ou uso simultâneo.
 - Exemplo real com valores e resultado esperado.
 - Exclusões, prioridades, data sem chutar prazo, custo e o que preservar.
-- Decida a tecnologia. Pergunte só pelo efeito de custo ou dependência de serviço.
+- Não pergunte sobre tecnologia. Escolha você. Pergunte só pelo efeito de custo ou dependência de serviço.
 
 Dados de terceiros → pergunte sempre quem vê e muda cada dado, prazo de guarda, registro de ações e regras legais ou do setor. Sugira guardar o mínimo. Explique em uma linha os direitos de acesso, correção e pedido de exclusão. Marque dúvida legal no resumo para confirmação especializada.
 

@@ -48,7 +48,7 @@ Cada teste gera `Rodada n/<GP-04> · teste k`. Comece k em 1 por rodada. Confira
 
 ### O que reprova
 
-Uso normal inclui critérios e caminhos comuns, como duplo clique, campo vazio, interrupção ou queda de conexão. Descreva os passos de uma pessoa comum. Sem eles, é raro. Grave é visível em um segundo, médio exige atenção, menor só lado a lado. Falha invisível pode ser grave pelo efeito. Dê cenário e prova técnica.
+Uso normal inclui critérios e caminhos comuns, como duplo clique, campo vazio, interrupção ou queda de conexão. Descreva os passos de uma pessoa comum. Sem eles, é raro. Grave aparece em um segundo, médio exige atenção, menor só lado a lado. Falha invisível pode ser grave pelo efeito. Dê cenário e prova técnica.
 
 - Sempre reprova → fora do escopo, prova obrigatória ausente ou teste de critério que passa com código estragado.
 - Uso normal → grave reprova. Médio ou menor só reprova se violar critério, causar regressão ou risco concreto.
@@ -59,18 +59,18 @@ Registre cada achado não bloqueante uma vez em `.memory/TASKS/PENDENCIAS_FUTURA
 ### Decida pelo resultado
 
 - APROVADO → seção 5.
-- REPROVADO → esgotou GP-04, registre BLOCKED (seção 6). Com saldo, C corrige na mesma branch e PR. D testa a nova versão na rodada seguinte.
+- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, na rodada n+1, C corrige na mesma branch e PR e D testa.
 - INCOMPLETO → corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique.
 
 ## 5. Merge (GF-13)
 
 Só com APROVADO vigente e volta viável conforme PR e [resumo de entrega](../templates/full/DELIVERY.md). Caso contrário, pare e explique. Resolva suíte vermelha antes de pedir autorização.
 
-### Na branch da entrega, antes de qualquer merge
+### Antes de perguntar ou juntar, ainda na branch
 
 1. Registre no handoff entrega, commit aprovado e link do parecer no PR ou texto local integral (seção 4).
-2. Marque **DONE** no estado da unidade em `.memory/00_INDEX.md` e no handoff. No FULL atualize também `TASKS/INDEX.md`. Integração “confirmar no Git”.
-3. Faça commit só dos registros. Leia `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Confira DONE nos dois. Parecer local → compare por comando o original inteiro, inclusive o título, com o fim do handoff no commit. Caminho, resumo ou qualquer diferença → corrija e confira o novo commit antes de integrar.
+2. Marque **DONE** nos dois arquivos. LITE → linha sob `## Estado` no índice (mantenha `status: APPROVED`) e `status_sessao` no handoff. FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`. Próximo passo “confirmar integração no Git”.
+3. Faça commit só dos registros. Leia `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Confira os campos acima, não só a palavra DONE. Parecer local → teste por comando se o handoff do commit termina com o texto original inteiro, inclusive o título. Caminho, resumo ou qualquer diferença → corrija e confira o novo commit antes de integrar.
 
 ### Autorização GP-13
 
@@ -119,7 +119,7 @@ Rodada = construção ou correção + teste independente. Comece em 1 com A e B.
 
 GP-02 `nao` ou ferramenta sem delegação → PAUSED no repasse. Peça conversa limpa por papel na pasta da entrega (worktree se houver). Sem sessão independente possível → BLOCKED.
 
-Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Quem corrige registra rodada e novo commit no handoff e segue a seção 3.
+Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Quem corrige preserva o parecer no handoff (seção 4), registra rodada e novo commit e segue a seção 3.
 
 ## 8. Retomada e proteção da principal
 

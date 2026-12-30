@@ -6,7 +6,7 @@
 > status: [DRAFT | APPROVED, depois da conferência de outro agente]
 > cobre_prd: `.memory/prd/PRD-[NNN].md`
 
-## 1. Requisitos e Critérios (vindos do PRD)
+## 1. Requisitos e critérios do PRD
 - RF-001 (PRD, item [n]): [requisito testável]
   - `CA-01` [dado X, quando Y, então Z]
   - `CA-02` [erro ou limite e o que deve continuar funcionando]
@@ -15,13 +15,13 @@
 ## 2. Componentes e limites
 - [módulos e responsabilidades]
 
-## 3. Contratos, Interfaces e Modelo de Dados
+## 3. Contratos, interfaces e dados
 - APIs / CLIs / Eventos: [assinaturas principais]
 - Banco / Arquivos / Schema: [tabelas, formatos e migração se houver]
 
-## 4. Decisões Técnicas e Riscos
-- Decisões vinculadas: `[DEC-xxx / ADR-NNNN]`
-- Riscos técnicos e mitigação: [curto e prático]
+## 4. Decisões e riscos
+- Decisões: `[DEC-xxx / ADR-NNNN]`
+- Riscos e mitigação: [resumo]
 
 ## 5. Testes e verificação
 - `[RF ou RNF / CA]` → [componente ou contrato] → [teste antes do código ou prova direta, motivo e onde verificar]

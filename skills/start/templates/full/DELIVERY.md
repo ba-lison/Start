@@ -7,7 +7,7 @@
 ## 1. Comandos (use `hipótese:` se não testado)
 - **Setup:** `[comando]`
 - **Lint / Typecheck:** `[comando]`
-- **Testes:** [comando da suíte, execução por PR ou antes do merge local, resultado exigido | prova direta]
+- **Testes:** [suíte, comando por PR ou antes do merge local e resultado exigido | prova direta]
 - **Build:** `[comando]`
 - **Empacotamento / Artefato:** `[comando | N/A]`
 
@@ -19,9 +19,9 @@
 - **Versionamento / Tags:** `[SemVer / arquivo VERSION / package.json]`
 
 ## 3. Publicação e volta
-- **Destino / Ambiente:** `[local ou destino da publicação]`
+- **Destino:** `[local ou destino da publicação]`
 - **Teste após entrega:** `[como validar que subiu funcionando]`
-- **Volta:** [comando ou passo exato para reverter sem perda de dados]
+- **Volta:** [passo exato sem perder dados]
 
 ## 4. Resumo para a pessoa (GP-12)
 
@@ -31,9 +31,9 @@ Indique entrega, PR e destino em linguagem comum.
 O QUE FOI FEITO
 [O que mudou para você.]
 COMO FOI TESTADO
-[O que os testes automáticos conferiram, se houver. O que outro agente testou, o que viu e o limite da prova. Indique teste mais fraco se usou o mesmo modelo.]
+[O que os testes automáticos conferiram. O que outro agente testou, viu e não pôde provar. Mesmo modelo → teste mais fraco.]
 O QUE FICOU PARA DEPOIS
-[Achados médios ou menores, onde olhar e efeito. Se nada, diga isso.]
+[Achados médios ou menores, local e efeito | nada]
 O teste tem limites. Vale experimentar o produto.
 SE DER PROBLEMA
 [O que você vai notar e como podemos voltar atrás.]

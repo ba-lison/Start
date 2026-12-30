@@ -6,6 +6,7 @@
 > versao_start: 5.4.0
 > trilho: LITE
 > status: APPROVED
+<!-- Aprovação das regras. Atualize a entrega em Estado. -->
 
 ## Objetivo e comandos
 - Produto e tecnologia: [1–2 linhas]
