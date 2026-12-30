@@ -2,7 +2,7 @@
 
 ## Decisões (GF-06)
 
-Escolha a técnica e avise em uma linha. Ajuste de SDD sem mudar PRD cabe ao agente. Pergunte nos casos abaixo e nos extras do projeto.
+Avise a escolha técnica em uma linha. Ajuste o SDD sem mudar o PRD. Pergunte nestes casos e nos extras do projeto.
 
 | ID | Decisão humana |
 |---|---|
@@ -25,12 +25,12 @@ B) [alternativa] — [consequência prática]
 Recomendo: A, porque [motivo em 1 linha].
 ```
 
-Até o ok, mantenha respostas na conversa. Depois, anexe cada decisão ou instrução desses tipos na branch em `.memory/DECISIONS.md` pelo [molde](../templates/core/DECISIONS.md). Numere desde DEC-001. Confirme “Registrado como DEC-xxx.” Nova decisão com `substitui: DEC-xxx` invalida a citada sem editar o passado.
-No FULL, decisão técnica duradoura ganha [ADR](../templates/full/ADR.md) em `.memory/adrs/ADR-NNNN.md`.
+Até o ok, guarde respostas na conversa. Depois anexe cada decisão ou instrução dessas na branch em [.memory/DECISIONS.md](../templates/core/DECISIONS.md), desde DEC-001. Confirme “Registrado como DEC-xxx.” Use `substitui: DEC-xxx` para invalidar sem editar o passado.
+No FULL registre decisão técnica duradoura em [.memory/adrs/ADR-NNNN.md](../templates/full/ADR.md).
 
 ## Parâmetros
 
-Pergunte só GP-02, 04, 12 e 13. Grave no índice LITE ou em `.memory/PROJECT_GUARDRAILS.md` APPROVED com DEC no FULL.
+Perguntas no Passo 2. Grave no índice LITE ou em `.memory/PROJECT_GUARDRAILS.md` APPROVED com DEC no FULL.
 
 | ID | Padrão | Alternativa ou limite |
 |---|---|---|
@@ -52,21 +52,20 @@ Pergunte só GP-02, 04, 12 e 13. Grave no índice LITE ou em `.memory/PROJECT_GU
 
 ### Quando automatizar
 
-- Código que calcula, aplica regras, guarda dados ou vai crescer → configure uma suíte com um comando que rode todos os testes e falhe se qualquer um falhar. Registre no índice LITE ou DELIVERY.
-- Só texto, página simples, protótipo ou ajuste visual → prova direta, sem criar automação por isso. Mantenha as verificações existentes. Em protótipo com regra ou cálculo real, cubra essa lógica.
-- Projeto existente → reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco e cubra-o na entrega, sem exigir cobertura total para avançar.
-- Escolha a ferramenta. No resumo LITE ou no PRD, diga apenas o efeito, por exemplo “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
-- GitHub → configure GitHub Actions em `.github/workflows/` para rodar o comando em cada PR (`pull_request`, inclusive a cada atualização). Use um fluxo de testes sem segredos, com permissões mínimas. Aproveite o fluxo existente. Não duplique nem deixe filtros pularem a suíte. Sem GitHub → rode antes de cada merge. [Condições para integrar, seção 5](revisao-e-integracao.md).
-- Repositórios privados têm limite de minutos gratuitos. Antes de ativar ou disparar algo que possa cobrar, avise e espere sim específico. Enquanto isso, prossiga só com trabalho local sem custo.
-- Automação detecta regressões. Outro agente ainda testa o uso real. Nunca apague, pule ou afrouxe teste para passar, mesmo sob D-10. Proibidos testes de fachada e simulações viciadas.
+- Cálculo, regra, dados ou código que vai crescer → suíte com comando único que rode tudo e falhe se um teste falhar. Registre no índice LITE ou DELIVERY.
+- Texto, página simples, protótipo ou visual → prova direta. Preserve verificações existentes. Em protótipos com regra ou cálculo real, cubra essa lógica.
+- Reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco. Cubra-o na entrega sem exigir cobertura total. Escolha a ferramenta. No resumo LITE ou PRD explique o efeito. “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
+- GitHub → GitHub Actions em `.github/workflows/` deve rodar o comando a cada PR e atualização (`pull_request`). Reuse o fluxo sem duplicar, sem segredos, com permissões mínimas e sem filtros que pulem a suíte. Sem GitHub → rode antes de cada merge ([seção 5](revisao-e-integracao.md)).
+- Repositório privado tem limite de minutos gratuitos. Antes de ativar ou disparar algo que possa cobrar, avise e espere sim específico. Até lá só trabalho local sem custo.
+- Outro agente ainda testa o uso real. Nunca apague, pule ou enfraqueça teste para passar, mesmo sob D-10. Proibidos testes de fachada e simulações viciadas.
 
 ### Antes de implementar, escolha por comportamento
 
-1. Regra, cálculo, API ou erro reproduzível com execução confiável → TDD. Escreva teste pequeno, observe falha pelo motivo esperado, implemente o mínimo, rode até passar e reorganize mantendo verde. Cubra borda e preservação.
-2. Já passou ou ambiente quebrou → investigue. Falha esperada não gasta rodada. Só faça commit junto do código que passa. Identifique teste escrito depois.
-3. Texto, docs ou visual → confira contra o aceite, execute exemplos ou mostre tela. CAD → registre aplicativo, versão, desenho de referência, ação e resultado real. Teste lógica isolável separadamente.
-4. Sem execução confiável, combine prova alternativa real. Prova obrigatória ausente bloqueia. Redução exige D-10. Instalação segue GF-07.
-5. Some a verificação pelo risco. Registre critério, prova e resultado no handoff.
+1. Regra, cálculo, API ou erro reproduzível com execução confiável → TDD. Escreva teste pequeno, observe a falha esperada, implemente o mínimo e reorganize mantendo verde. Cubra borda e preservação.
+2. Já passou ou ambiente falhou → investigue. Falha esperada não gasta rodada. Commit só com código que passa. Identifique teste escrito depois.
+3. Texto, docs ou visual → confira aceite, execute exemplos ou mostre tela. CAD → registre aplicativo, versão, desenho, ação e resultado real. Teste lógica isolável à parte.
+4. Execução incerta → combine prova alternativa real. Falta de prova obrigatória bloqueia. Redução exige D-10. Instalação segue GF-07.
+5. Some a verificação por risco. Registre critério, prova e resultado no handoff.
 
 | Risco | Verifique |
 |---|---|

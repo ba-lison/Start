@@ -1,12 +1,12 @@
 # PRD-[NNN] — [TÍTULO DA ENTREGA]
 
-> propósito: dizer em português simples o que vai ser construído. É o que a pessoa lê e aprova
-> ler quando: `PLANO-BUILD` e execução das Tasks relacionadas
+> propósito: o que a pessoa lê e aprova
+> ler quando: planejar e executar tarefas
 > atualizar quando: mudança de escopo aprovada pela pessoa (`DEC-xxx`)
 > status: [DRAFT | APPROVED]
 > aprovado_em: YYYY-MM-DD (DEC-xxx)
 
-<!-- Nada técnico aqui: linguagem, banco, framework, API, RF ou código vão para o SDD. Quem nunca programou precisa entender cada frase. O que a pessoa não decidiu leva "(sugestão minha)". Na conversa, mostre a partir do título, sem este bloco. -->
+<!-- Português simples. Técnica só no SDD. Marque "(sugestão minha)" onde a pessoa não decidiu. Mostre desde o título sem este bloco. -->
 
 ## O problema
 [o que atrapalha hoje, em 1–2 linhas]

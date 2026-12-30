@@ -3,7 +3,7 @@
 > propósito: escopo e estado LITE
 > ler quando: abrir chat
 > atualizar quando: abrir ou fechar entrega
-> versao_start: 5.3.0
+> versao_start: 5.4.0
 > trilho: LITE
 > status: APPROVED
 

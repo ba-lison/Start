@@ -1,11 +1,10 @@
 # FULL — Projeto → Build → Sprint → Task → Handoff
 
-Só FULL. Após o ok no PRD, siga na mesma conversa até GP-10. Feche cada unidade com índices, [handoff](../templates/core/HANDOFF.md) em `.memory/TASKS/HANDOFF_<UNIDADE>.md` e commit GF-11. Avise e siga. A pessoa aprova o PRD. O SDD é dos agentes. Para outras autorizações aplique GF-07 e o [ciclo](revisao-e-integracao.md).
+Após o ok no PRD, avise e siga na mesma conversa até GP-10. Feche cada unidade com índices, [handoff](../templates/core/HANDOFF.md) em `.memory/TASKS/HANDOFF_<UNIDADE>.md` e commit GF-11. Autorizações → GF-07 e [ciclo](revisao-e-integracao.md).
 
 ## Fase 01 — ONBOARDING
 
-Siga [NOVO ou ADOTAR](modos-entrada.md). Antes de fechar, confira base, proteções, verificações e efeitos de publicar ou integrar. Planeje na branch da primeira entrega.
-Deduza o perfil da entrevista. Registre perfil e restrições em PROJECT_CONTEXT.md e decisões em DECISIONS.md.
+Na branch da primeira entrega siga [NOVO ou ADOTAR](modos-entrada.md). Confira base, proteções, verificações e efeitos de publicar ou integrar. Registre perfil deduzido da entrevista e restrições em PROJECT_CONTEXT.md, decisões em DECISIONS.md.
 
 | Perfil | Quando | Exigir |
 |---|---|---|
@@ -15,16 +14,16 @@ Deduza o perfil da entrevista. Registre perfil e restrições em PROJECT_CONTEXT
 
 ## Fase 02 — PRD-xxx
 
-- Cada novo PRD exige entrevista e ok do Passo 2. Documento já aprovado → aponte o caminho e mostre só o que falta. PRD gravado até 5.1 continua válido com seus requisitos.
-- Para novo PRD use o próximo número livre, sem substituir os anteriores. Grave o texto aprovado em `.memory/prd/PRD-xxx.md` com APPROVED, data e DEC. Dúvida posterior de escopo → D-01 e DEC.
+- Novo PRD → Passo 2, próximo número livre, sem substituir anteriores. Grave o texto aprovado pela pessoa em `.memory/prd/PRD-xxx.md` com APPROVED, data e DEC. Dúvida posterior de escopo → D-01 e DEC.
+- Já aprovado (inclusive até 5.1 com seus requisitos) → aponte o caminho e mostre só o que falta.
 - Feche PRD-xxx e siga para PLANO-BUILDxxx.
 
 ## Fase 03 — PLANO-BUILDxxx
 
-1. Só com PRD aprovado, preencha [SDD](../templates/full/SDD.md) em `.memory/sdd/SDD-xxx.md`. Mapeie cada item para RF/RNF numerado, critério normal, borda, preservação e prova. Defina a automação conforme [GF-04](guardrails-e-decisoes.md).
-2. Registre decisões duradouras em ADR. Aplique GF-06, inclusive custo, dependência de serviço pago, risco a dados, mudança do PRD ou escolha difícil de desfazer. Pergunte pelo efeito com sugestão.
-3. **Antes de planejar tarefas**, peça a outro agente em sessão limpa a conferência abaixo. Reprovou → corrija e peça segunda e última conferência. Reprovou de novo → BLOCKED, explique e sugira saída. Não consome GP-04.
-4. Com SDD aprovado pelo outro agente, preencha [.memory/DELIVERY.md](../templates/full/DELIVERY.md) conforme o perfil. Registre comandos reais, automação, políticas de PR, base, branch, verificações, pacote e volta. Use `hipótese:` no que não executou.
+1. Só com PRD aprovado, grave o [SDD](../templates/full/SDD.md) em `.memory/sdd/SDD-xxx.md`. Para cada item numere RF/RNF, critério normal, borda, preservação e prova. Defina automação pela [GF-04](guardrails-e-decisoes.md).
+2. Decisão duradoura → ADR. Aplique GF-06 a custo, serviço pago, risco a dados, mudança do PRD ou escolha difícil de desfazer. Pergunte pelo efeito com sugestão.
+3. **Antes do plano**, outro agente em sessão limpa confere o SDD pelo contrato abaixo. Se reprovar, corrija e peça segunda e última conferência. Reprovou de novo → BLOCKED, explique e sugira saída. Não consome GP-04.
+4. Só após essa aprovação preencha [.memory/DELIVERY.md](../templates/full/DELIVERY.md) pelo perfil, com comandos reais, políticas de PR, automação e volta. Marque `hipótese:` no que não executou.
 5. Planeje em `.memory/` uma entrega curta e demonstrável por PR (GP-01).
    - [BUILDS/BUILDxxx.md](../templates/full/BUILD.md) → ao menos uma [SPRINTS/BUILDxxx_Syy.md](../templates/full/SPRINT.md) verificável com BUILDxxx_Syy_CLOSE.
    - [TASKS/BUILDxxx_Syy_Tzz.md](../templates/full/TASK.md) → objetivo, arquivos, requisito ou decisão, critério, trecho do SDD e prova. Cada critério tem tarefa e prova. Inclua a automação na primeira tarefa aplicável.
@@ -47,9 +46,9 @@ Deduza o perfil da entrevista. Registre perfil e restrições em PROJECT_CONTEXT
 Com Sprints anteriores integradas, antes do PR final:
 
 1. Confira cada item do PRD e RF/RNF do SDD (até 5.1, do PRD). Rode suíte ampla, build limpa de produção e checagens de segurança e migração do perfil.
-2. Atualize VERSION ou manifesto e CHANGELOG. Gere e valide o artefato real aplicável. Calcule SHA-256 de pacote ou binário.
-3. Grave [RELEASES/RELEASE_BUILDxxx.md](../templates/full/RELEASE.md). READY_FOR_DEPLOY para artefato verificado localmente aguardando autorização ou credencial. RELEASED só após validar o pacote entregue ou testar o deploy autorizado.
-4. Feche a unidade. Tag e publicação exigem GF-07. Prova posterior entra por adendo. Após merge, conte o resultado e pergunte o próximo passo.
+2. Atualize VERSION ou manifesto e CHANGELOG. Gere e valide o artefato aplicável. Calcule SHA-256 de pacote ou binário.
+3. Grave [RELEASES/RELEASE_BUILDxxx.md](../templates/full/RELEASE.md). READY_FOR_DEPLOY se validado localmente à espera de autorização ou credencial. RELEASED só após validar pacote entregue ou testar deploy autorizado.
+4. Feche a unidade. Tag e publicação exigem GF-07. Prova posterior por adendo. Após merge, conte o resultado e pergunte o próximo passo.
 
 ## Contrato de conferência do SDD
 

@@ -15,7 +15,7 @@ Na branch, preserve GP-04, decisões, handoffs e contadores. Converta usando os 
 | GP-11 | pr com GitHub, local sem |
 | GP-13 | resposta atual, descarte autorização antiga |
 
-Atualize bloco AGENTS.md e `versao_start: 5.3.0` no índice. Registre DEC.
+Atualize bloco AGENTS.md e `versao_start: 5.4.0` no índice. Registre DEC.
 
 ## v2 a v4 ou memória incompleta
 
@@ -25,4 +25,4 @@ Atualize bloco AGENTS.md e `versao_start: 5.3.0` no índice. Registre DEC.
    - v4 ou incompleta → complete lacunas e parâmetros aprovados no índice LITE ou PROJECT_GUARDRAILS.md FULL. Preserve IDs, pastas, decisões, histórico, alterações locais, contadores e handoffs.
    - v2 → com sim específico, `git mv` só dos arquivos de processo de `docs/` para `.memory/`. Preserve docs próprias e original. Atualize referências e converta decisões em DEC-xxx.
    - v3 → proponha mover `.start/` intacta para `_backup_original/dot-start-v3/` ignorado no Git. Só com autorização explícita use `git rm --cached -r .start` sem apagar do disco.
-4. Aplique bloco aprovado preservando instruções próprias. Valide CLAUDE.md, caminhos e regras aprovadas. Registre `versao_start: 5.3.0` no índice e migração em DECISIONS.md. Commit na branch, [ciclo](revisao-e-integracao.md) e CONTINUAR.
+4. Aplique bloco aprovado preservando instruções próprias. Valide CLAUDE.md, caminhos e regras aprovadas. Registre `versao_start: 5.4.0` no índice e migração em DECISIONS.md. Commit na branch, [ciclo](revisao-e-integracao.md) e CONTINUAR.

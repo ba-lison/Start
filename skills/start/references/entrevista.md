@@ -1,10 +1,10 @@
 # Entrevista antes do resumo
 
-Leia pasta, código e memória. Pergunte só o que faltar. Não responda pela pessoa.
+Com pasta, código e memória em mãos, pergunte só o que falta. Não responda pela pessoa.
 
-- LITE claro → resumo direto. Senão uma rodada curta.
-- FULL → repita até resolver tudo que muda o produto. Decida detalhes técnicos.
-- Até seis perguntas por vez, uma por item, por impacto. Espere antes de perguntar o que depende de outra resposta. Corte dúvidas resolvidas.
+- LITE → resumo direto se claro, senão uma rodada curta.
+- FULL → repita até resolver o que muda o produto.
+- Até seis perguntas por vez, por impacto, com sugestão em cada uma. Espere a resposta antes de fazer perguntas dependentes.
 
 ```text
 1. [pergunta curta, de preferência com uma situação: "e se precisar mudar depois de enviado?"]
@@ -16,13 +16,13 @@ Responda "sim" para aceitar as sugestões ou diga só o que muda. Exemplo: "2 n�
 
 ## Cubra o uso
 
-- Problema, pessoas, aparelho e sempre o caminho do início ao resultado.
-- O que acontece com falta, cancelamento, erro de digitação ou uso simultâneo.
+- Problema, pessoas, aparelho e caminho do início ao resultado.
+- Falta, cancelamento, erro de digitação ou uso simultâneo.
 - Exemplo real com valores e resultado esperado.
-- Exclusões, prioridades, data (sem chutar prazo), custo e o que preservar.
-- Tecnologia é sua escolha. Pergunte só pelo efeito de custo ou dependência de serviço, com sugestão.
+- Exclusões, prioridades, data sem chutar prazo, custo e o que preservar.
+- Decida a tecnologia. Pergunte só pelo efeito de custo ou dependência de serviço.
 
-Se guardar dados de outras pessoas, pergunte sempre quem vê e altera cada dado, prazo de guarda, registro de ações e regras legais ou do setor. Sugira guardar só o necessário. Explique em uma linha os direitos de acesso, correção e pedido de exclusão. Marque dúvida legal no resumo para confirmação especializada.
+Dados de terceiros → pergunte sempre quem vê e muda cada dado, prazo de guarda, registro de ações e regras legais ou do setor. Sugira guardar o mínimo. Explique em uma linha os direitos de acesso, correção e pedido de exclusão. Marque dúvida legal no resumo para confirmação especializada.
 
 ## Conforme a resposta
 

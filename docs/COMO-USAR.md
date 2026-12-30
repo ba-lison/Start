@@ -22,7 +22,7 @@ O Start é feito para quem não tem experiência em programação. Você diz o r
 - **Prova por tipo de mudança.** Cálculo, regra de negócio, API e erro reproduzível usam teste antes do código (TDD) quando há execução confiável do teste. Texto e aparência são conferidos direto. Integração com CAD registra aplicativo, desenho de referência e resultado.
 - **O que reprova.** Problema grave no uso normal reprova. Mudança fora do pedido e falta de prova obrigatória também. Médio (prestando atenção) e menor (só comparando) ficam anotados, a não ser que descumpram o combinado, quebrem algo que já funcionava ou criem risco. Caso raro também fica anotado e não segura o merge, a não ser que o teste prove um estrago sem volta, como apagar um arquivo ou vazar uma senha.
 
-Projetos da 5.1 e da 5.2 continuam sem migração. Para versões anteriores, o agente mostra o que muda e só atualiza as regras depois do seu sim, sem perder decisões.
+Projetos das versões 5.1, 5.2 e 5.3 continuam sem migração. Para versões anteriores, o agente mostra o que muda e só atualiza as regras depois do seu sim, sem perder decisões.
 
 ---
 

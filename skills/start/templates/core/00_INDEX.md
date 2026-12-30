@@ -4,7 +4,7 @@
 > ler quando: abrir chat, após AGENTS.md
 > atualizar quando: fechar unidade
 > atualizado_em: YYYY-MM-DD
-> versao_start: 5.3.0
+> versao_start: 5.4.0
 > trilho: FULL
 
 ## Estado Atual

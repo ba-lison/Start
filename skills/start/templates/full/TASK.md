@@ -1,4 +1,4 @@
-# TASK `BUILD[NNN]_S[YY]_T[ZZ]` — [TÍTULO ATÔMICO]
+# TASK `BUILD[NNN]_S[YY]_T[ZZ]` — [TÍTULO]
 
 > propósito: escopo da tarefa
 > ler quando: iniciar tarefa
@@ -11,17 +11,16 @@
 - Fazer:
   - [item 1]
   - [item 2]
-- Fora de escopo (não tocar):
+- Fora (não tocar):
   - [item explícito]
 
 ## Objetivos verificáveis
-1. `[objetivo 1 — ex: testes unitários do módulo X passam]`
-2. `[objetivo 2 — ex: build/typecheck sem erros]`
+1. [um resultado observável por item]
 
-## Arquivos Previstos e Dependências
+## Arquivos e dependências
 - Arquivos/pastas alvo: `[lista]`
-- Decisões ou autorizações prévias necessárias: `[nenhuma | listar]`
+- Decisões ou autorizações prévias: `[nenhuma | listar]`
 
-## Comando de Verificação e Critério de Aceite
+## Verificação e aceite
 - Prova: [TDD ou direta e motivo, comando real, resultado esperado, preservação e automação prevista no SDD]
 - Pronto quando: `[critério objetivo]`

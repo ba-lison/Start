@@ -122,7 +122,7 @@ O que o Start não faz: garantir programa sem erro. Teste de agente não pega tu
 
 > Quero criar um aplicativo para fazer orçamentos e mandar para o cliente em PDF.
 
-**Já tem um projeto?** O comando é o mesmo. O agente confere o que existe e onde o trabalho parou. Projetos da 5.1 e da 5.2 continuam sem migração. Em versões anteriores, ele mostra o que muda e pede o seu sim antes de atualizar.
+**Já tem um projeto?** O comando é o mesmo. O agente confere o que existe e onde o trabalho parou. Projetos das versões 5.1, 5.2 e 5.3 continuam sem migração. Em versões anteriores, ele mostra o que muda e pede o seu sim antes de atualizar.
 
 A skill é só texto: arquivos Markdown na pasta [`skills/start`](skills/start). Se preferir, copie essa pasta para a pasta de skills do seu agente.
 

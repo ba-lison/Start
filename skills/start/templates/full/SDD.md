@@ -1,4 +1,4 @@
-# SDD-[NNN] — Desenho técnico (Software Design Document) — [TÍTULO]
+# SDD-[NNN] — Desenho técnico — [TÍTULO]
 
 > propósito: traduzir PRD em requisitos e solução técnica
 > ler quando: planejar e executar tarefas
@@ -12,8 +12,8 @@
   - `CA-02` [erro ou limite e o que deve continuar funcionando]
 - RNF-001 (PRD, [seção]): [desempenho, segurança, privacidade ou compatibilidade real]
 
-## 2. Visão de Componentes e Fronteiras
-- [módulos/camadas, responsabilidades claras, sem over-engineering]
+## 2. Componentes e limites
+- [módulos e responsabilidades]
 
 ## 3. Contratos, Interfaces e Modelo de Dados
 - APIs / CLIs / Eventos: [assinaturas principais]
@@ -23,9 +23,9 @@
 - Decisões vinculadas: `[DEC-xxx / ADR-NNNN]`
 - Riscos técnicos e mitigação: [curto e prático]
 
-## 5. Estratégia de Testes e Verificação
+## 5. Testes e verificação
 - `[RF ou RNF / CA]` → [componente ou contrato] → [teste antes do código ou prova direta, motivo e onde verificar]
 - Automação (GF-04) → [riscos cobertos, suíte e comando, execução por PR ou antes do merge local, custo possível | só prova direta e motivo]
 
-## 6. Conferência por Outro Agente
+## 6. Conferência por outro agente
 - [1 | 2] de 2: [APROVADO | REPROVADO: o que reprovou e o conserto] · Anotações: [nenhuma | lista]

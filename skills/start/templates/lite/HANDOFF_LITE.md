@@ -8,9 +8,9 @@
 
 ## Resultado
 - [objetivo, entrega e caminhos]
-- Prova: [requisito e critério, TDD vermelho → verde ou prova direta justificada, comando, resultado e limites]
+- Prova: [requisito e critério, TDD vermelho → verde ou prova direta com motivo, comando, resultado e limites]
 - Entrega: [branch, base, destino, PR ou local, commit aprovado]
-- Parecer: [rodada n/GP-04 · teste k, agente e força, versão e principal testadas, resultado, link ou parecer local integral]
+- Parecer: [rodada n/GP-04 · teste k, agente e força, versão e principal testadas, resultado, link do PR ou original anexado ao fim]
 - Decisões: [DEC e resumo | nenhuma]
 - Pendências: [IDs no índice | nenhuma]
 
