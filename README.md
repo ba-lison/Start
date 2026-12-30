@@ -109,8 +109,6 @@ O agente para e pergunta antes de gastar dinheiro, mexer com senha ou segurança
 
 As tentativas têm limite. Você escolhe quantas, e a sugestão é 3. Se acabarem, ele conta o que falhou e mostra as opções.
 
-O que o Start não faz: garantir programa sem erro. Teste de agente não pega tudo, e usar o produto continua sendo a melhor prova. Ele também orienta o agente, mas quem bloqueia uma ação de verdade são as permissões do programa que você usa.
-
 ## Começar a usar
 
 1. Mande esta mensagem para o seu agente de IA:
