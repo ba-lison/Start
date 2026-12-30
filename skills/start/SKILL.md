@@ -44,8 +44,10 @@ Respeite instruções locais. Mostre a prova em português simples. A pessoa nã
 
 ### Correção
 
-1. Antes de corrigir, anexe ao handoff o parecer local inteiro se ainda faltar (`cat <parecer> >> <handoff>` ou equivalente).
-2. Corrija, prove e avance a rodada (1/3 → 2/3). Faça commit e confira o parecer em `git show HEAD:<handoff>` antes do novo testador.
+1. Antes de corrigir, anexe ao handoff o parecer local inteiro se faltar (`cat <parecer> >> <handoff>` ou equivalente).
+2. Corrija, prove e avance a rodada (1/3 → 2/3). Faça commit e compare por comando o original com `git show HEAD:<handoff>` antes do novo testador.
+
+Se C for auxiliar, só corrige e prova. O coordenador faz os registros e o commit.
 
 ## Passo 1 — NOVO ou ADOTAR
 

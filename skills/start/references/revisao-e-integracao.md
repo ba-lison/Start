@@ -44,12 +44,12 @@ Confira efeitos e todos os commits, inclusive memória. Rode 1 e 2, resolva aler
 Confira `gh pr view <n> --comments` ou handoff e `.memory/_rascunho/PARECER_*.md`. Parecer existente é só leitura. Preserve cada `Rodada n/<GP-04> · teste k` uma vez. Use k livre a partir de 1 por rodada. Vale o último da versão atual.
 
 - No PR basta comentário, mesmo com conta única. O coordenador publica o original do auxiliar. Sem auxiliares, quem testou publica.
-- Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador **anexa por comando ao handoff, do título à última linha**. Não redigite nem versione o rascunho. Com suíte vermelha mantenha local até passar.
+- Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador anexa o arquivo ao handoff (`cat <parecer> >> <handoff>` ou equivalente). **Preserve até o título `PARECER — …`, sem acrescentar “INTEGRAL”.** Não versione o rascunho. Com suíte vermelha mantenha local até passar.
 
 ### Decida pelo resultado
 
 - APROVADO → seção 5.
-- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, C segue Correção do Passo 0 na mesma branch e PR. D testa na rodada n+1.
+- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, siga Correção do Passo 0 com C na mesma branch e PR. D testa na rodada n+1.
 - INCOMPLETO → corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique.
 
 ### O que reprova
@@ -68,7 +68,7 @@ Sem APROVADO vigente ou volta viável conforme PR e [resumo](../templates/full/D
 
 ### Antes de perguntar ou juntar, ainda na branch
 
-1. Registre entrega e commit aprovado no handoff. Sem GitHub, anexe o texto integral da seção 4. Link só vale para comentário publicado no PR.
+1. Registre entrega, commit aprovado e parecer (seção 4) no handoff. Link só para comentário no PR.
 2. Marque DONE. Próximo passo “confirmar integração no Git”.
    - LITE → `00_INDEX.md` → `- DONE` sob `## Estado`. No molde antigo, preserve as crases e troque só o valor de **Estado** → `` - **Estado:** `DONE` ``. Mantenha `> status: APPROVED` das regras. Handoff → `> status_sessao: DONE`.
    - FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`.
