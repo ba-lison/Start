@@ -70,9 +70,9 @@ Sem APROVADO vigente ou volta viável conforme PR e [resumo](../templates/full/D
 
 1. Registre entrega e commit aprovado no handoff. Sem GitHub, anexe o texto integral da seção 4. Link só vale para comentário publicado no PR.
 2. Marque DONE. Próximo passo “confirmar integração no Git”.
-   - LITE → `00_INDEX.md` → `- DONE` sob `## Estado`. No molde antigo, preserve as crases e troque só o valor de **Estado** → ``- **Estado:** `DONE```. Mantenha `> status: APPROVED` das regras. Handoff → `> status_sessao: DONE`.
+   - LITE → `00_INDEX.md` → `- DONE` sob `## Estado`. No molde antigo, preserve as crases e troque só o valor de **Estado** → `` - **Estado:** `DONE` ``. Mantenha `> status: APPROVED` das regras. Handoff → `> status_sessao: DONE`.
    - FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`.
-3. Faça commit só dos registros. Leia os campos em `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<handoff>`. RUNNING ou PAUSED em qualquer deles → corrija antes de integrar. Compare por comando o texto integral do parecer local com o trecho gravado no segundo. Caminho, resumo, título alterado ou qualquer diferença → corrija e confira o novo commit.
+3. Faça commit só dos registros. Leia os campos em `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<handoff>`. Exija DONE em ambos. Se ainda estiver RUNNING ou PAUSED, corrija. Compare por comando o texto integral do parecer local com o trecho gravado no segundo. Caminho, resumo, título alterado ou qualquer diferença → corrija e confira o novo commit.
 
 ### Autorização GP-13
 
