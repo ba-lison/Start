@@ -119,7 +119,7 @@ Rodada = construção ou correção + teste independente. Comece em 1 com A e B.
 
 GP-02 `nao` ou ferramenta sem delegação → PAUSED no repasse. Peça conversa limpa por papel na pasta da entrega (worktree se houver). Sem sessão independente possível → BLOCKED.
 
-Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Quem corrige preserva o parecer no handoff (seção 4), registra rodada e novo commit e segue a seção 3.
+Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start teste a branch X e grave o parecer local` ou `/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Após REPROVADO, registre no handoff o parecer (seção 4), o commit da correção e a rodada seguinte (ex. 1/3 → 2/3). Siga a seção 3.
 
 ## 8. Retomada e proteção da principal
 

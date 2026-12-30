@@ -53,8 +53,8 @@ Perguntas no Passo 2. Grave no índice LITE ou em `.memory/PROJECT_GUARDRAILS.md
 ### Quando automatizar
 
 - Cálculo, regra, dados ou código que vai crescer → suíte com comando único que rode tudo e falhe se um teste falhar. Registre no índice LITE ou DELIVERY.
-- Texto, página simples, protótipo ou visual → prova direta. Preserve verificações existentes. Em protótipos com regra ou cálculo real, cubra essa lógica.
-- Reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco. Cubra-o na entrega sem exigir cobertura total. Escolha a ferramenta. No resumo LITE ou PRD explique o efeito. “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
+- Texto, página simples, protótipo ou visual → prova direta, sem criar automação por isso. Preserve verificações existentes. Em protótipos com regra ou cálculo real, cubra essa lógica.
+- Projeto existente → reutilize testes e automação. Se faltarem, proponha no resumo começar pelo maior risco. Cubra-o na entrega sem exigir cobertura total. Escolha a ferramenta. No resumo LITE ou PRD explique o efeito. “A cada mudança, o projeto confere sozinho se os cálculos continuam certos.”
 - GitHub → GitHub Actions em `.github/workflows/` deve rodar o comando a cada PR e atualização (`pull_request`). Reuse o fluxo sem duplicar, sem segredos, com permissões mínimas e sem filtros que pulem a suíte. Sem GitHub → rode antes de cada merge ([seção 5](revisao-e-integracao.md)).
 - Repositório privado tem limite de minutos gratuitos. Antes de ativar ou disparar algo que possa cobrar, avise e espere sim específico. Até lá só trabalho local sem custo.
 - Outro agente ainda testa o uso real. Nunca apague, pule ou enfraqueça teste para passar, mesmo sob D-10. Proibidos testes de fachada e simulações viciadas.

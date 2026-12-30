@@ -20,7 +20,7 @@ Respeite as instruções locais. Mostre a prova em português simples, sem exigi
 4. Leia `.memory/00_INDEX.md` se houver. Teste, revisão, correção de PR/branch ou conferência de SDD → CONTINUAR na branch indicada. Senão:
 
 - Versão exige recurso desconhecido → pare sem rebaixar.
-- **5.1 a 5.4 com regras aprovadas e parâmetros válidos → CONTINUAR sem migração.** GP-13 pode faltar na 5.1. Preserve PRDs e combinados.
+- **5.1 a 5.4 com regras aprovadas e parâmetros válidos → CONTINUAR sem migração.** Preserve PRDs e combinados. Exceção válida na 5.1 sem GP-13 → no próximo pedido novo pergunte só sobre o merge.
 - 5.0, v4, `.start/` v3, `docs/PROJECT_GUARDRAILS.md` v2 ou memória incompleta → [MIGRAR](references/migrar.md). Mostre diferenças e espere autorização.
 - Sem memória → Passo 1.
 
@@ -33,8 +33,9 @@ Antes de editar, confira a [retomada](references/modos-entrada.md). Resolva a en
 | Pedido novo, até uma troca de título | Passo 2. Preserve os combinados. Mostre o resumo e pare para o ok |
 | Unidade já combinada | Sem novo ok. Em até cinco linhas avise unidade, escopo, exclusões e prova. Siga do ponto registrado |
 | “Continue” após teste | Coordenador → leia `.memory/_rascunho/PARECER_*.md` ou comentário no PR. Conclua pelo [ciclo](references/revisao-e-integracao.md), seções 4–6. APROVADO → confira o commit antes de perguntar ou juntar. REPROVADO → GF-09 |
-| Testar ou revisar | Sem novo ok, teste em cópia descartável pelo [contrato B/D](references/contrato-subagente.md). Só termine após publicar o parecer ou gravar `.memory/_rascunho/PARECER_*.md`. Não corrija nem integre |
-| Corrigir | Sem novo ok, leia o parecer e confira GF-09. Com saldo, corrija na mesma branch, prove, registre rodada n+1 no handoff, faça commit e repasse a outro testador |
+| Testar ou revisar | Sem novo ok, teste em cópia descartável pelo [contrato B/D](references/contrato-subagente.md). Entregue o parecer conforme o contrato. Sem GitHub, grave `.memory/_rascunho/PARECER_*.md` mesmo se tudo passar. Não corrija nem integre |
+| Corrigir após REPROVADO | Sem novo ok, leia o parecer e confira GF-09. Com saldo, corrija na mesma branch, prove, faça commit e repasse a outro testador na rodada n+1 |
+| Retomar prova própria que falhou | Seção 6 do ciclo. Mesma rodada, sem parecer |
 | Conferir SDD | Use só o [contrato do SDD](references/fases-full.md) |
 | Desfazer | Ciclo, seção 9 |
 
@@ -62,7 +63,7 @@ COMO FUNCIONA: trabalho numa cópia separada da versão principal. Outro agente 
 Com o seu ok, crio a cópia, anoto nela o que combinamos (.memory/, AGENTS.md e CLAUDE.md), mudo só o combinado e salvo cada etapa. [GitHub: Envio a cópia, abro o PR e comento e corrijo nele.] Está certo? Posso começar?
 ```
 
-**CONTINUAR** → pule as quatro perguntas. Só na 5.1 sem GP-13 acrescente “Depois que outro agente aprovar, quer que eu pergunte antes de juntar à versão principal? Sugiro sim.”
+**CONTINUAR** → leia GP-13 no índice LITE ou nas regras FULL. Se gravado, pule as quatro perguntas. Na 5.1 sem GP-13 insira somente “Depois que outro agente aprovar, quer que eu pergunte antes de juntar à versão principal? Sugiro sim.”
 
 **Só NOVO e ADOTAR** → insira no resumo as quatro perguntas (GP-04, 02, 13 e 12).
 
@@ -80,7 +81,7 @@ COMBINADOS ("sim" aceita as sugestões):
 
 1. Siga o [modo](references/modos-entrada.md) e o ciclo. Abra a branch antes de editar, mesmo para uma linha. Grave as respostas nela.
 2. **NOVO ou ADOTAR, antes do produto** → grave `.gitignore`, moldes completos e ponte GF-12. No LITE confira em disco e no commit `.memory/00_INDEX.md` APPROVED, `DECISIONS.md`, `HANDOFF.md`, `AGENTS.md` e `CLAUDE.md`.
-3. FULL → siga as fases. ONBOARDING e PRD-001 no início. Fora do PRD, peça aprovação de outro PRD com o próximo ID livre. Grave o SDD e espere conferência independente antes do plano.
+3. **FULL → pare no SDD se não houver conferência independente.** Siga as [fases](references/fases-full.md). No início faça commits de ONBOARDING e PRD-001. Fora do PRD, peça aprovação de outro com o próximo ID livre. Grave o SDD. Sem auxiliares, peça outra conversa para conferi-lo. Até passar, nada de plano, tarefas ou produto.
 4. Desde a primeira mudança aplicável, confira antes do commit e repasse os testes GF-04 e seu comando único verde. Com GitHub, confira em disco o fluxo de testes em `.github/workflows/` para `pull_request`. Se faltar, crie na branch.
 5. Repasse pelo ciclo. Nunca simule parecer ou aprove a própria entrega.
 
