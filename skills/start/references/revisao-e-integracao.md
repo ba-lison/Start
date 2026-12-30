@@ -41,7 +41,7 @@ Confira efeitos e todos os commits, inclusive memória. Rode 1 e 2, resolva aler
 
 ## 4. Parecer e próxima ação
 
-Confira `gh pr view <n> --comments` ou handoff e pareceres locais. Preserve cada `Rodada n/<GP-04> · teste k` uma vez. Use k livre a partir de 1 por rodada. Vale o último da versão atual.
+Confira `gh pr view <n> --comments` ou handoff e `.memory/_rascunho/PARECER_*.md`. Parecer existente é só leitura. Preserve cada `Rodada n/<GP-04> · teste k` uma vez. Use k livre a partir de 1 por rodada. Vale o último da versão atual.
 
 - No PR basta comentário, mesmo com conta única. O coordenador publica o original do auxiliar. Sem auxiliares, quem testou publica.
 - Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador **anexa por comando ao handoff, do título à última linha**. Não redigite nem versione o rascunho. Com suíte vermelha mantenha local até passar.

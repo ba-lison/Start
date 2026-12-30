@@ -28,24 +28,26 @@ Respeite instruções locais. Mostre a prova em português simples. A pessoa nã
 
 Faça a [retomada](references/modos-entrada.md). Priorize a entrega aberta.
 
+**“O teste terminou” ou “corrija a branch” → leia primeiro o comentário do PR ou `.memory/_rascunho/PARECER_*.md`.** É o original. Não o reescreva nem assuma o papel de testador.
+
 | Pedido | Ação |
 |---|---|
 | Novo na 5.1 sem GP-13 | Passo 2 com a pergunta do merge antes do ok |
 | Outro pedido novo, até um título | Passo 2 sem repetir combinados. Espere o ok |
 | Unidade já combinada | Em até cinco linhas avise unidade, escopo, exclusões e prova. Siga |
-| “Continue” após teste | Coordene pelo comentário ou `.memory/_rascunho/PARECER_*.md`. Siga a seção 4 do [ciclo](references/revisao-e-integracao.md). APROVADO → GF-13. REPROVADO → GF-09 |
+| “Continue” após teste | Coordene pela [seção 4](references/revisao-e-integracao.md). APROVADO → GF-13. REPROVADO → GF-09 |
 | Testar ou revisar | Só [teste e parecer](references/contrato-subagente.md). Sem GitHub grave o arquivo mesmo se tudo passar. Não integre |
-| Corrigir REPROVADO | Confira GF-09. Com saldo, corrija e prove na mesma branch. Antes do commit, anexe o parecer local inteiro por comando (seção 4) e anote a rodada n+1. Troque o testador |
+| Corrigir após REPROVADO | GF-09. Com saldo, corrija e prove na mesma branch. No handoff, avance a rodada (1/3 → 2/3) e anexe por comando o parecer local inteiro. Faça commit antes do novo testador |
 | Falha da prova própria | Seção 6. Mesma rodada, sem parecer |
 | Conferir SDD | Só [conferência](references/fases-full.md) |
-| Desfazer | Seção 9 do ciclo |
+| Desfazer | [Seção 9](references/revisao-e-integracao.md). Preserve a memória, registre a volta em DECISIONS.md, prove e faça commit antes do teste independente |
 
 ## Passo 1 — NOVO ou ADOTAR
 
 Sem código próprio → NOVO. Com produto → [ADOTAR](references/modos-entrada.md), diagnóstico antes do resumo.
 
 - LITE → texto, script curto ou protótipo de baixo risco. Três arquivos de memória, um PR por entrega.
-- [FULL](references/fases-full.md) → vários módulos, entregas dependentes ou perfil STANDARD ou CRITICAL. Padrão de um PR por Sprint curta e demonstrável.
+- [FULL](references/fases-full.md) → vários módulos (ex. cadastro, cálculo e histórico), entregas dependentes ou perfil STANDARD ou CRITICAL. Padrão de um PR por Sprint curta e demonstrável.
 
 ## Passo 2 — Pedido novo
 
