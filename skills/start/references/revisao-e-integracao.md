@@ -70,7 +70,7 @@ Sem APROVADO vigente ou volta viável conforme PR e [resumo](../templates/full/D
 
 1. Registre entrega e commit aprovado no handoff. Sem GitHub, anexe o texto integral da seção 4. Link só vale para comentário publicado no PR.
 2. Marque DONE. Próximo passo “confirmar integração no Git”.
-   - LITE → em `00_INDEX.md`, sob `## Estado`, troque `- PAUSED` por `- DONE`. Preserve `> status: APPROVED` das regras. No handoff, `> status_sessao: DONE`.
+   - LITE → em `00_INDEX.md` marque o estado da entrega (`- DONE` sob `## Estado` ou campo `**Estado:**` antigo). Preserve `> status: APPROVED` das regras. No handoff, `> status_sessao: DONE`.
    - FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`.
 3. Faça commit só dos registros. Exija DONE nos dois campos em `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<handoff>`. Compare por comando o texto integral do parecer local com o trecho gravado no segundo. Caminho, resumo, título alterado ou qualquer diferença → corrija e confira o novo commit.
 

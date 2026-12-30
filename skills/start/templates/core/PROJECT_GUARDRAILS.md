@@ -8,7 +8,7 @@
 > decisao_aprovacao: DEC-001
 
 ## Parâmetros Ativos (`GP`)
-<!-- Mantenha as 13 linhas. Ajuste os valores conforme o combinado. -->
+<!-- Mantenha as 13 linhas. Ajuste às respostas e troque GP-11 por pr com GitHub. -->
 - `GP-01` tamanho_do_pr: `Sprint`
 - `GP-02` agentes_auxiliares: `sim`
 - `GP-03` max_caracteres_relatorio: `500`
@@ -19,7 +19,7 @@
 - `GP-08` areas_protegidas: `nenhuma além de segredos (.env*, *.pem, *.key, credentials*)`
 - `GP-09` idioma_registros: `pt-BR`
 - `GP-10` gatilho_pausa_chat: `compactacao_ou_40_msgs`
-- `GP-11` integracao: `[pr | local]`
+- `GP-11` integracao: `local`
 - `GP-12` perfil_usuario: `nao_desenvolvedor`
 - `GP-13` merge_depois_de_aprovado: `perguntar`
 

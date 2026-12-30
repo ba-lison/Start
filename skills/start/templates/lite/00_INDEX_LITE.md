@@ -20,7 +20,7 @@
 - Prioridades: [ordem]
 
 ## Parâmetros aprovados
-<!-- Mantenha as 13 linhas. Ajuste os valores conforme o combinado. -->
+<!-- Mantenha as 13 linhas. Ajuste às respostas e troque GP-11 por pr com GitHub. -->
 - GP-01 só FULL
 - GP-02 sim
 - GP-03 500
@@ -31,7 +31,7 @@
 - GP-08 segredos
 - GP-09 pt-BR
 - GP-10 compactacao_ou_40_msgs
-- GP-11 [pr | local]
+- GP-11 local
 - GP-12 nao_desenvolvedor
 - GP-13 perguntar
 - Teste independente obrigatório (GF-14).
