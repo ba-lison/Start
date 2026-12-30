@@ -44,7 +44,7 @@ Confira efeitos e todos os commits, inclusive memória. Rode 1 e 2, resolva aler
 Cada teste gera `Rodada n/<GP-04> · teste k`. Comece k em 1 por rodada. Confira `gh pr view <n> --comments` ou handoff e pareceres locais. Preserve cada resultado sem duplicar. Número ocupado → próximo livre. Vale o mais recente da versão atual.
 
 - No PR basta comentário, mesmo com conta única. Só o coordenador publica o parecer intacto do auxiliar. Sem auxiliares, a conversa de teste publica.
-- Sem GitHub ou comentário, o testador grava o [arquivo local](contrato-subagente.md). O coordenador anexa o arquivo inteiro ao fim do handoff da branch por comando. Não redigite, altere o original nem versione o rascunho. Com suíte vermelha mantenha local até passar.
+- Sem GitHub ou comentário, o testador grava o [arquivo local](contrato-subagente.md). O coordenador anexa o arquivo inteiro ao handoff da branch por comando. Não redigite, altere o original nem versione o rascunho. Com suíte vermelha mantenha local até passar.
 
 ### O que reprova
 
@@ -70,7 +70,7 @@ Só com APROVADO vigente e volta viável conforme PR e [resumo de entrega](../te
 
 1. Registre no handoff entrega, commit aprovado e link do parecer no PR ou texto local integral (seção 4).
 2. Marque **DONE** nos dois arquivos. LITE → linha sob `## Estado` no índice (mantenha `status: APPROVED`) e `status_sessao` no handoff. FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`. Próximo passo “confirmar integração no Git”.
-3. Faça commit só dos registros. Leia `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Confira os campos acima, não só a palavra DONE. Parecer local → teste por comando se o handoff do commit termina com o texto original inteiro, inclusive o título. Caminho, resumo ou qualquer diferença → corrija e confira o novo commit antes de integrar.
+3. Faça commit só dos registros. Leia `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Confira os campos acima, não só a palavra DONE. Parecer local → compare por comando se o handoff do commit contém o texto original inteiro, inclusive o título, sem mudar uma letra. Caminho, resumo ou qualquer diferença → corrija e confira o novo commit antes de integrar.
 
 ### Autorização GP-13
 
