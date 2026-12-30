@@ -103,11 +103,11 @@ Com o seu ok, crio a cópia, registro nela o combinado (.memory/, AGENTS.md e CL
 
 ## Após o ok do resumo e, no FULL, do PRD inteiro
 
-Sem Git → `git init`. Antes de editar, siga a [seção 3](references/revisao-e-integracao.md) para iniciar a principal e abrir a branch. Confira `git branch --show-current`.
+Sem Git → `git init`. Sem commits → commit vazio na principal. Abra a branch da entrega ([seção 3](references/revisao-e-integracao.md), `git switch -c <branch>` ou worktree). Se `git branch --show-current` indicar a principal, não edite.
 
 ### NOVO ou ADOTAR
 
-Na branch, copie os moldes (`cp` ou `Copy-Item`) e preencha. Em GP-11 grave `pr` com GitHub ou `local` sem ele.
+Antes do produto, copie (`cp` ou `Copy-Item`) e preencha. “Eu abro as conversas” → GP-02 nao. GitHub → GP-11 pr.
 
 | Arquivo no projeto | Origem |
 |---|---|
@@ -118,9 +118,9 @@ Na branch, copie os moldes (`cp` ou `Copy-Item`) e preencha. Em GP-11 grave `pr`
 
 ### LITE
 
-NOVO ou ADOTAR → copie [00_INDEX_LITE.md](templates/lite/00_INDEX_LITE.md) e [HANDOFF_LITE.md](templates/lite/HANDOFF_LITE.md) para `.memory/00_INDEX.md` e `.memory/HANDOFF.md`. Mantenha `status: APPROVED` e as 13 linhas GP. “Eu abro as conversas” → só GP-02 nao. Confira os seis arquivos antes do produto.
+NOVO ou ADOTAR → copie [00_INDEX_LITE.md](templates/lite/00_INDEX_LITE.md) e [HANDOFF_LITE.md](templates/lite/HANDOFF_LITE.md) para `.memory/00_INDEX.md` e `.memory/HANDOFF.md`. Mantenha `status: APPROVED` e as 13 linhas GP. Confira os seis arquivos antes de editar até um script curto.
 
-Toda entrega → prove e confira o commit com `git ls-tree -r --name-only HEAD`. No repasse sem auxiliares, PAUSED no índice e handoff. DONE só após aprovação.
+Prove e confira a entrega e a memória em `git ls-tree -r --name-only HEAD`. No repasse sem auxiliares, PAUSED no índice e handoff. DONE só após aprovação.
 
 ### FULL
 

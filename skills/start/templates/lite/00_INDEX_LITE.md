@@ -20,7 +20,7 @@
 - Prioridades: [ordem]
 
 ## Parâmetros aprovados
-<!-- Mantenha as 13 linhas. Ajuste às respostas e troque GP-11 por pr com GitHub. -->
+<!-- Conserve as 13 linhas. Conversas abertas pela pessoa → GP-02 nao. GitHub → GP-11 pr. -->
 - GP-01 só FULL
 - GP-02 sim
 - GP-03 500

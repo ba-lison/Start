@@ -8,7 +8,7 @@
 > decisao_aprovacao: DEC-001
 
 ## Parâmetros Ativos (`GP`)
-<!-- Mantenha as 13 linhas. Ajuste às respostas e troque GP-11 por pr com GitHub. -->
+<!-- Conserve as 13 linhas. Conversas abertas pela pessoa → GP-02 nao. GitHub → GP-11 pr. -->
 - `GP-01` tamanho_do_pr: `Sprint`
 - `GP-02` agentes_auxiliares: `sim`
 - `GP-03` max_caracteres_relatorio: `500`
