@@ -5,7 +5,7 @@
 > atualizar quando: fechar unidade
 > atualizado_em: YYYY-MM-DD
 
-## Unidades de Trabalho (`TASKS/INDEX.md`)
+## Unidades de Trabalho (`.memory/TASKS/INDEX.md`)
 
 | ID | Objetivo curto | Estado local | Handoff | Integração |
 | :--- | :--- | :--- | :--- | :--- |

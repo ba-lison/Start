@@ -6,7 +6,7 @@
 > versao_start: 5.4.0
 > trilho: LITE
 > status: APPROVED
-<!-- Aprovação das regras. Atualize a entrega em Estado. -->
+<!-- Aprovação das regras. Mude só o Estado da entrega. -->
 
 ## Objetivo e comandos
 - Produto e tecnologia: [1–2 linhas]
@@ -20,10 +20,20 @@
 - Prioridades: [ordem]
 
 ## Parâmetros aprovados
-- GP-01 só FULL. GP-02 [sim | nao]. GP-03 500. GP-04 [inteiro ≥ 1].
-- GP-05 automatico_ao_concluir. GP-06 combinado_no_inicio. GP-07 branch_por_entrega.
-- GP-08 [segredos e extras]. GP-09 pt-BR. GP-10 compactacao_ou_40_msgs.
-- GP-11 [pr | local]. GP-12 [nao_desenvolvedor | desenvolvedor]. GP-13 [perguntar | juntar_sozinho].
+<!-- Mantenha as 13 linhas. Ajuste os valores conforme o combinado. -->
+- GP-01 só FULL
+- GP-02 sim
+- GP-03 500
+- GP-04 3
+- GP-05 automatico_ao_concluir
+- GP-06 combinado_no_inicio
+- GP-07 branch_por_entrega
+- GP-08 segredos
+- GP-09 pt-BR
+- GP-10 compactacao_ou_40_msgs
+- GP-11 [pr | local]
+- GP-12 nao_desenvolvedor
+- GP-13 perguntar
 - Teste independente obrigatório (GF-14).
 
 ## Estado
@@ -31,4 +41,4 @@
 - `.memory/HANDOFF.md` e `.memory/DECISIONS.md`
 - Entrega: [nenhuma | branch, PR ou local, rodada n/GP-04]
 - Próximo passo: [ação]
-- Pendências: [ID, origem, descrição. Preserve anteriores]
+- Pendências: [ID, origem, descrição | nenhuma. Preserve anteriores]

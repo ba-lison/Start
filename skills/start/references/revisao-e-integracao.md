@@ -15,7 +15,7 @@ Antes de switch, merge ou outra troca, compare na raiz:
 1. `git -c core.quotepath=true diff --name-only --no-renames HEAD <x>`. Em switch ou avanço `--ff-only`, use o commit que chega. Nos demais merges use a árvore da primeira linha de `git merge-tree --write-tree HEAD <outro>`, inclusive com conflito (saída 1).
 2. `git -c core.quotepath=true ls-files --others --directory --no-empty-directory -x .memory/_rascunho/` e `git submodule status`.
 
-Compare caminhos decodificados (escapes com `\`), ignorando caixa e acentos. Pare se coincidirem, um contiver o outro, a mudança atingir `.memory/_rascunho/`, faltar árvore (Git anterior a 2.38), houver falha ou dúvida. Cite o caminho sem abrir e pergunte (GF-02).
+Decodifique escapes (`\`). Ignore caixa e acentos. Pare se coincidirem, um contiver o outro, a mudança atingir `.memory/_rascunho/`, faltar árvore (Git anterior a 2.38), houver falha ou dúvida. Cite o caminho sem abrir e pergunte (GF-02).
 
 ### Busca de segredos antes de cada envio
 
@@ -41,20 +41,10 @@ Confira efeitos e todos os commits, inclusive memória. Rode 1 e 2, resolva aler
 
 ## 4. Parecer e próxima ação
 
-Cada teste gera `Rodada n/<GP-04> · teste k`. Comece k em 1 por rodada. Confira `gh pr view <n> --comments` ou handoff e pareceres locais. Preserve cada resultado sem duplicar. Número ocupado → próximo livre. Vale o mais recente da versão atual.
+Confira `gh pr view <n> --comments` ou handoff e pareceres locais. Preserve cada `Rodada n/<GP-04> · teste k` uma vez. Use k livre a partir de 1 por rodada. Vale o último da versão atual.
 
-- No PR basta comentário, mesmo com conta única. Só o coordenador publica o parecer intacto do auxiliar. Sem auxiliares, a conversa de teste publica.
-- Sem GitHub ou comentário, o testador grava o [arquivo local](contrato-subagente.md). O coordenador anexa o arquivo inteiro ao handoff da branch por comando. Não redigite, altere o original nem versione o rascunho. Com suíte vermelha mantenha local até passar.
-
-### O que reprova
-
-Uso normal inclui critérios e caminhos comuns, como duplo clique, campo vazio, interrupção ou queda de conexão. Descreva os passos de uma pessoa comum. Sem eles, é raro. Grave aparece em um segundo, médio exige atenção, menor só lado a lado. Falha invisível pode ser grave pelo efeito. Dê cenário e prova técnica.
-
-- Sempre reprova → fora do escopo, prova obrigatória ausente ou teste de critério que passa com código estragado.
-- Uso normal → grave reprova. Médio ou menor só reprova se violar critério, causar regressão ou risco concreto.
-- Raro → só reprova por estrago irreversível comprovado, como apagar arquivo da pessoa ou vazar senha. Nos demais casos, mesmo grave ou com regressão, vira pendência.
-
-Registre cada achado não bloqueante uma vez em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.memory/00_INDEX.md` (LITE). Descarte duplicado ou refutado com motivo. Problema do PR fica no PR. Sem bloqueios, aprove. Sugestão dispensa novo teste.
+- No PR basta comentário, mesmo com conta única. O coordenador publica o original do auxiliar. Sem auxiliares, quem testou publica.
+- Sem comentário no PR, quem testa grava o [parecer local](contrato-subagente.md). O coordenador **concatena o arquivo ao handoff por comando**, do título à última linha. Não redigite nem versione o rascunho. Com suíte vermelha mantenha local até passar.
 
 ### Decida pelo resultado
 
@@ -62,15 +52,27 @@ Registre cada achado não bloqueante uma vez em `.memory/TASKS/PENDENCIAS_FUTURA
 - REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, na rodada n+1, C corrige na mesma branch e PR e D testa.
 - INCOMPLETO → corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique.
 
+### O que reprova
+
+Dê cenário e prova técnica. Uso normal inclui critérios e ações comuns (duplo clique, campo vazio, interrupção ou queda de conexão). Sem passos de uso comum, é raro. Grave aparece em um segundo ou pelo efeito, mesmo invisível. Médio exige atenção, menor só lado a lado.
+
+- Sempre reprova → fora do escopo, prova obrigatória ausente ou teste de critério que passa com código estragado.
+- Uso normal → grave reprova. Médio ou menor só reprova se violar critério, causar regressão ou risco concreto.
+- Raro → só reprova por estrago irreversível comprovado, como apagar arquivo da pessoa ou vazar senha. Nos demais casos, mesmo grave ou com regressão, vira pendência.
+
+Uma pendência por achado não bloqueante em `.memory/TASKS/PENDENCIAS_FUTURAS.md` (FULL) ou `.memory/00_INDEX.md` (LITE). Descarte duplicado ou refutado com motivo. Problema do PR fica no PR. Sem bloqueios, aprove. Sugestão dispensa novo teste.
+
 ## 5. Merge (GF-13)
 
-Só com APROVADO vigente e volta viável conforme PR e [resumo de entrega](../templates/full/DELIVERY.md). Caso contrário, pare e explique. Resolva suíte vermelha antes de pedir autorização.
+Sem APROVADO vigente ou volta viável conforme PR e [resumo](../templates/full/DELIVERY.md), pare e explique. Resolva suíte vermelha antes da autorização.
 
 ### Antes de perguntar ou juntar, ainda na branch
 
-1. Registre no handoff entrega, commit aprovado e link do parecer no PR ou texto local integral (seção 4).
-2. Marque **DONE** nos dois arquivos. LITE → linha sob `## Estado` no índice (mantenha `status: APPROVED`) e `status_sessao` no handoff. FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`. Próximo passo “confirmar integração no Git”.
-3. Faça commit só dos registros. Leia `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<caminho-do-handoff>`. Confira os campos acima, não só a palavra DONE. Parecer local → compare por comando se o handoff do commit contém o texto original inteiro, inclusive o título, sem mudar uma letra. Caminho, resumo ou qualquer diferença → corrija e confira o novo commit antes de integrar.
+1. Registre entrega e commit aprovado no handoff. Sem GitHub, anexe o texto integral da seção 4. Link só vale para comentário publicado no PR.
+2. Marque DONE. Próximo passo “confirmar integração no Git”.
+   - LITE → em `00_INDEX.md`, sob `## Estado`, troque `- PAUSED` por `- DONE`. Preserve `> status: APPROVED` das regras. No handoff, `> status_sessao: DONE`.
+   - FULL → `estado` da última unidade e do handoff, também `TASKS/INDEX.md`.
+3. Faça commit só dos registros. Exija DONE nos dois campos em `git show HEAD:.memory/00_INDEX.md` e `git show HEAD:<handoff>`. Compare por comando o texto integral do parecer local com o trecho gravado no segundo. Caminho, resumo, título alterado ou qualquer diferença → corrija e confira o novo commit.
 
 ### Autorização GP-13
 
@@ -84,7 +86,7 @@ Só com APROVADO vigente e volta viável conforme PR e [resumo de entrega](../te
    ```text
    gh api graphql -F owner=<dono> -F name=<repo> -F n=<n> -f query='query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){isMergeQueueEnabled}}}'
    ```
-2. Compare `git diff --stat <aprovado> <atual>` e `git diff <aprovado> <atual>`. Só aceite parecer, estado e pendências dele no handoff, `00_INDEX.md`, `TASKS/INDEX.md` e `PENDENCIAS_FUTURAS.md`. Outra mudança, inclusive critério ou decisão, exige teste na próxima rodada.
+2. Compare `git diff --stat <aprovado> <atual>` e `git diff <aprovado> <atual>`. Só aceite parecer, estado e pendências dele no handoff, `00_INDEX.md`, `TASKS/INDEX.md` e `PENDENCIAS_FUTURAS.md`. Demais mudanças, até critério ou decisão, exigem teste na próxima rodada.
 3. Atualize e compare `git rev-parse <principal>` com a principal testada. Avançou → traga pela seção 3 e reteste. Sem conflito, próximo k da mesma rodada. Com conflito, correção na próxima rodada. Novo APROVADO volta à autorização.
 4. Exija verificações obrigatórias e [suíte GF-04](guardrails-e-decisoes.md) verdes **no topo atual**, mesmo após commit só de memória. Parecer não substitui teste.
    - GitHub → confira execução do PR nesse topo, inclusive teste opcional. Sem GitHub → rode o comando completo nesse commit antes de cada merge.
@@ -111,13 +113,13 @@ Não escreva na principal após integrar. Remoto sem GitHub → envie destino s�
 Rodada = construção ou correção + teste independente. Comece em 1 com A e B. Não zere por achado, agente, conversa ou commit. Erro repetido exige par novo até o limite.
 
 - Espera por resposta ou teste remoto (PAUSED), INCOMPLETO e avanço da principal sem conflito não gastam rodada.
-- Prova própria falhou, inclusive em pausa ou merge da principal → sem commit, teste independente, reprovação ou gasto de rodada. Anote tentativas e arquivos no handoff. Passe a frase da seção 7. Novo agente continua na mesma pasta e branch (inclusive worktree ou auxiliar), sem limpar nem mover mudanças. Segunda falha → bloqueie.
+- Falha própria, até em pausa ou merge da principal → sem commit, teste independente, reprovação ou gasto de rodada. Anote arquivos e tentativas no handoff. Pela seção 7 passe a novo agente na mesma pasta e branch (inclusive worktree ou auxiliar), sem limpar nem mover mudanças. Segunda falha → bloqueie.
 - Esgotou rodadas sem aprovação → bloqueie. Só então ofereça rodadas extras.
 - Bloqueio → registre BLOCKED e preencha [BLOQUEIO](../templates/core/BLOQUEIO.md) em `.memory/BLOQUEIO_<UNIDADE>.md` (FULL em `.memory/TASKS/`). Sem merge, reset ou exclusão. Explique falha, tentativas, branch, PR aberto e arquivos preservados, mesmo sem commit. Ofereça reduzir o pedido ou pausar.
 
 ## 7. Sem auxiliares
 
-GP-02 `nao` ou ferramenta sem delegação → PAUSED no repasse. Peça conversa limpa por papel na pasta da entrega (worktree se houver). Sem sessão independente possível → BLOCKED.
+GP-02 `nao` ou sem delegação → PAUSED no repasse. Peça conversa limpa por papel na pasta da entrega ou worktree. Sem sessão independente possível → BLOCKED.
 
 Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start teste a branch X e grave o parecer local` ou `/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Após REPROVADO, registre no handoff o parecer (seção 4), o commit da correção e a rodada seguinte (ex. 1/3 → 2/3). Siga a seção 3.
 
@@ -125,7 +127,7 @@ Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start teste a branc
 
 Confira branch, versão, parecer e saldo no Git e PR. Após `git fetch` só envie commit ausente se o handoff comprovar a prova própria. Sem registro, inclusive pausa antiga, pare e explique. PR fechado sem merge não libera nova entrega. Não repita envio ou merge.
 
-Não exija token manual, segunda conta ou configuração. Só em projeto público com recurso gratuito, ofereça uma vez no resumo inicial exigir PR na principal com zero aprovações. Ative só com sim específico. Nunca sugira tornar público para isso.
+Não exija token manual, segunda conta ou configuração. Só em projeto público com recurso gratuito ofereça, uma vez no resumo inicial, exigir PR na principal com zero aprovações. Ative só com sim específico. Nunca sugira tornar público para isso.
 
 ## 9. Desfazer
 

@@ -11,7 +11,7 @@
 - [objetivo, entrega e caminhos]
 - Prova: [requisito e critério, TDD vermelho → verde ou prova direta com motivo, comando, resultado e limites]
 - Entrega: [branch, base, destino, PR ou local, commit aprovado]
-- Parecer: [rodada n/GP-04 · teste k, agente e força, versão e base testadas, resultado, link no PR ou parecer local integral | previsto no fecho]
+- Parecer: [rodada n/GP-04 · teste k, agente e força, versão e base testadas, resultado, comentário no PR ou texto integral abaixo | previsto no fecho]
 - Decisões: [DEC e resumo | nenhuma]
 - Pendências: [IDs no índice | nenhuma]
 
@@ -19,6 +19,4 @@
 - [passo, versão, rodada n/GP-04, motivo, tentativas e arquivos sem commit]
 
 ## Próxima conversa
-```text
-/start Continue lendo `.memory/00_INDEX.md` e `.memory/TASKS/HANDOFF_[UNIDADE].md`. Confira Git e HEAD, avise e siga [próximo passo, ID e arquivo].
-```
+> /start Continue lendo `.memory/00_INDEX.md` e `.memory/TASKS/HANDOFF_[UNIDADE].md`. Confira Git e HEAD, avise e siga [próximo passo, ID e arquivo].
