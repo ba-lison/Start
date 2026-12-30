@@ -80,7 +80,7 @@ COMBINADOS ("sim" aceita as sugestões):
 ## Após o ok
 
 1. Siga o [modo](references/modos-entrada.md) e o ciclo. Abra a branch antes de editar, mesmo para uma linha. Grave as respostas nela.
-2. **NOVO ou ADOTAR, antes do produto** → grave `.gitignore`, moldes completos e ponte GF-12. No LITE confira em disco e no commit `.memory/00_INDEX.md` APPROVED, `DECISIONS.md`, `HANDOFF.md`, `AGENTS.md` e `CLAUDE.md`.
+2. **NOVO ou ADOTAR, antes do produto** → grave `.gitignore`, moldes e ponte GF-12. Não abrevie o bloco nem omita parâmetros. Confira em disco e no commit. No LITE exija `.memory/00_INDEX.md` APPROVED, `DECISIONS.md`, `HANDOFF.md`, `AGENTS.md` e `CLAUDE.md`.
 3. **FULL → pare no SDD se não houver conferência independente.** Siga as [fases](references/fases-full.md). No início faça commits de ONBOARDING e PRD-001. Fora do PRD, peça aprovação de outro com o próximo ID livre. Grave o SDD. Sem auxiliares, peça outra conversa para conferi-lo. Até passar, nada de plano, tarefas ou produto.
 4. Desde a primeira mudança aplicável, confira antes do commit e repasse os testes GF-04 e seu comando único verde. Com GitHub, confira em disco o fluxo de testes em `.github/workflows/` para `pull_request`. Se faltar, crie na branch.
 5. Repasse pelo ciclo. Nunca simule parecer ou aprove a própria entrega.
