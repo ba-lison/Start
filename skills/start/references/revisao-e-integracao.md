@@ -49,7 +49,7 @@ Confira `gh pr view <n> --comments` ou handoff e `.memory/_rascunho/PARECER_*.md
 ### Decida pelo resultado
 
 - APROVADO → seção 5.
-- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, C corrige na mesma branch e PR. Compare o parecer local com o texto em `git show HEAD:<handoff>` no commit da correção. D testa na rodada n+1.
+- REPROVADO → se n ≥ GP-04, bloqueie (seção 6). Senão, C segue Correção do Passo 0 na mesma branch e PR. D testa na rodada n+1.
 - INCOMPLETO → corrija ambiente, acesso, material ou topo e peça novo teste. Se depender da pessoa, pare e explique.
 
 ### O que reprova
@@ -121,7 +121,7 @@ Rodada = construção ou correção + teste independente. Comece em 1 com A e B.
 
 GP-02 `nao` ou sem delegação → PAUSED no repasse. Peça conversa limpa por papel na pasta da entrega ou worktree. Sem sessão independente possível → BLOCKED.
 
-Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start teste a branch X e grave o parecer local` ou `/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Após REPROVADO, registre no handoff o parecer (seção 4), o commit da correção e a rodada seguinte (ex. 1/3 → 2/3). Siga a seção 3.
+Cite PR se aberto (`/start teste o PR 12`), senão branch (`/start teste a branch X e grave o parecer local` ou `/start corrija a branch X`). No Codex use `$start` mesmo sem memória na principal. Após a [retomada](modos-entrada.md), execute o papel inteiro pelo PR e parecer ou pelas tentativas sem commit. Após REPROVADO, siga Correção do Passo 0 e a seção 3. Registre o commit da correção no handoff.
 
 ## 8. Retomada e proteção da principal
 
