@@ -6,7 +6,7 @@
    - LITE → decisões ativas em `DECISIONS.md` e `HANDOFF.md`.
    - FULL → `PROJECT_GUARDRAILS.md`, `PROJECT_CONTEXT.md`, `DECISIONS.md` (ativas e inferidas), `TASKS/INDEX.md`, último handoff, próxima unidade e fase.
 2. Compare status e `git log -n 3 --oneline` com o handoff. Commit não registrado → relate em duas linhas e pergunte como tratar.
-3. Mesmo se anotadas, pergunte sobre mudanças sem commit. “Há mudanças ainda não salvas em [arquivos]. Você mexeu neles desde a última tentativa?” Se sim, separe antes do commit e não envie sem o sim. Se não, prossiga. Dispense só para o coordenador acompanhando auxiliares no mesmo chat.
+3. Só se houver mudanças sem commit, mesmo anotadas, pergunte. “Há mudanças ainda não salvas em [arquivos]. Você mexeu neles desde a última tentativa?” Se sim, separe antes do commit e não envie sem o sim. Se não, prossiga. Dispense só para o coordenador acompanhando auxiliares no mesmo chat.
 4. Recupere passo, rodada e pareceres (ciclo, seção 8). Em BLOCKED resolva a causa com a pessoa. Siga a tabela do Passo 0. Pedido novo, mesmo pequeno → aguarde ok após o resumo.
 
 **5.1 sem GP-13** → até definir, pergunte antes de integrar. Após o ok do próximo pedido novo grave na branch GP-13, DEC, bloco AGENTS.md e `versao_start: 5.4.0`.
